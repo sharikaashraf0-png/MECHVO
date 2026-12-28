@@ -1,0 +1,34 @@
+.admin-equipment-documents{margin-top:16px;padding:14px;border:1px solid #e4eaf2;border-radius:10px;background:#fbfcfe}
+.admin-equipment-documents>header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+.admin-equipment-documents>header h3{margin:0;color:#172536;font-size:14px}
+.admin-equipment-documents>header p{margin:4px 0 0;color:#718095;font-size:10px}
+.admin-equipment-documents>header>span{display:grid;width:25px;height:25px;place-items:center;border-radius:50%;background:#fff0e1;color:#995000;font-size:11px;font-weight:700}
+.equipment-document-upload-form{display:grid;grid-template-columns:1fr 1fr minmax(180px,1.3fr) auto;align-items:end;gap:9px;padding:10px;border:1px solid #e6eaf0;border-radius:8px;background:#fff}
+.equipment-document-upload-form>label{display:grid;gap:5px;color:#465468;font-size:10px;font-weight:700}
+.equipment-document-upload-form select,.equipment-document-upload-form input[type=file]{width:100%;min-width:0;box-sizing:border-box;padding:8px;border:1px solid #dfe5ed;border-radius:7px;background:#fff;color:#27364b;font:inherit;font-size:10px}
+.equipment-document-upload-form .equipment-document-file small{color:#7e8b9c;font-size:9px;font-weight:400}
+.equipment-document-upload-form .equipment-document-demo{display:flex;grid-column:1/4;align-items:center;gap:6px;font-weight:500}
+.equipment-document-upload-form button{padding:9px 12px;border:0;border-radius:7px;background:#995000;color:#fff;font:inherit;font-size:10px;font-weight:700;cursor:pointer}
+.equipment-document-upload-form button:disabled,.equipment-document-actions button:disabled{opacity:.6;cursor:wait}
+.admin-equipment-documents progress{width:100%;height:5px;margin-top:8px;accent-color:#d96512}
+.equipment-document-error{margin:9px 0 0;padding:8px;border-radius:6px;background:#fff0ef;color:#a33b35;font-size:10px}
+.equipment-document-empty{margin:12px 0 0;color:#788597;font-size:10px}
+.equipment-document-list{display:grid;gap:7px;margin:10px 0 0;padding:0;list-style:none}
+.equipment-document-list li{display:grid;grid-template-columns:minmax(140px,1fr) minmax(150px,200px) auto;align-items:center;gap:10px;padding:9px;border:1px solid #e7ebf1;border-radius:8px;background:#fff}
+.equipment-document-info{display:grid;gap:4px;min-width:0}
+.equipment-document-info strong{overflow-wrap:anywhere;color:#29384c;font-size:10px}
+.equipment-document-info span{display:flex;flex-wrap:wrap;gap:6px;color:#778497;font-size:9px}
+.equipment-document-info b{color:#a34e09;font-size:8px;letter-spacing:.04em}
+.equipment-document-visibility{display:grid;gap:4px;color:#778497;font-size:9px}
+.equipment-document-visibility select{min-width:0;padding:6px;border:1px solid #e0e6ee;border-radius:6px;background:#fff;color:#39485b;font:inherit;font-size:9px}
+.equipment-document-actions{display:flex;gap:5px}
+.equipment-document-actions button{padding:6px 8px;border:1px solid #dfe5ed;border-radius:6px;background:#f7f9fc;color:#43536b;font:inherit;font-size:9px;cursor:pointer}
+.equipment-document-actions button.is-delete{border-color:#f3d7d4;background:#fff5f4;color:#a43c35}
+.equipment-document-preview-backdrop{position:fixed;z-index:150;inset:0;display:grid;place-items:center;padding:20px;background:#17253699}
+.equipment-document-preview-backdrop>section{display:flex;width:min(900px,100%);height:min(85vh,760px);flex-direction:column;overflow:hidden;border-radius:10px;background:#fff}
+.equipment-document-preview-backdrop header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #e5eaf1;color:#27364b;font-size:12px}
+.equipment-document-preview-backdrop header button{width:28px;height:28px;border:0;border-radius:6px;background:#f1f4f8;font-size:20px;cursor:pointer}
+.equipment-document-preview-backdrop iframe{flex:1;width:100%;border:0}
+.equipment-document-preview-backdrop img{width:100%;height:0;min-height:0;flex:1;object-fit:contain}
+@media(max-width:850px){.equipment-document-upload-form{grid-template-columns:1fr 1fr}.equipment-document-upload-form .equipment-document-demo{grid-column:1/-1}.equipment-document-list li{grid-template-columns:1fr auto}.equipment-document-visibility{grid-column:1}.equipment-document-actions{grid-column:2;grid-row:1/3}}
+@media(max-width:560px){.equipment-document-upload-form{grid-template-columns:1fr}.equipment-document-upload-form .equipment-document-demo{grid-column:1}.equipment-document-list li{grid-template-columns:1fr}.equipment-document-visibility,.equipment-document-actions{grid-column:auto;grid-row:auto}.equipment-document-actions button{flex:1}}

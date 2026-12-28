@@ -1,0 +1,49 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 1033 >>
+stream
+0.91 0.32 0.04 rg 0 738 612 54 re f
+1 1 1 rg BT /F2 19 Tf 48 759 Td (SAMPLE ñ FOR PROJECT DEMONSTRATION ONLY) Tj ET
+0.16 0.20 0.25 rg BT /F2 19 Tf 48 680 Td (SAMPLE MAINTENANCE / SERVICE RECORD) Tj ET
+0.82 0.84 0.87 RG 48 661 m 564 661 l S
+0.72 0.19 0.12 rg BT /F2 12 Tf 48 631 Td (DEMONSTRATION DATA - NOT A GENUINE CERTIFICATE) Tj ET
+0.20 0.24 0.29 rg BT /F1 12 Tf 48 586 Td (Equipment: CAT 320 Hydraulic Excavator \(fictional demo profile\)) Tj ET
+0.20 0.24 0.29 rg BT /F1 12 Tf 48 551 Td (Service reference: NOT ASSIGNED) Tj ET
+0.20 0.24 0.29 rg BT /F1 12 Tf 48 516 Td (Service date: DEMONSTRATION DATA - NO WORK PERFORMED) Tj ET
+0.20 0.24 0.29 rg BT /F1 12 Tf 48 481 Td (Work summary: Example maintenance record layout only.) Tj ET
+0.20 0.24 0.29 rg BT /F1 12 Tf 48 446 Td (Technician: NOT APPLICABLE) Tj ET
+0.20 0.24 0.29 rg BT /F1 12 Tf 48 411 Td (This sample is not a real service history or work order.) Tj ET
+0.91 0.32 0.04 rg 0 0 612 44 re f
+1 1 1 rg BT /F2 14 Tf 111 16 Td (SAMPLE ñ FOR PROJECT DEMONSTRATION ONLY) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000354 00000 n 
+0000000456 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1540
+%%EOF

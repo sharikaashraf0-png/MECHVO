@@ -1,0 +1,117 @@
+.customer-help-page { width: min(100%, 1440px); margin: 0 auto; color: #0b1c30; }
+.customer-help-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; color: #758197; font-size: 11px; }
+.customer-help-breadcrumb strong { color: #26344a; }
+.customer-help-demo-badge { margin-left: auto; padding: 6px 9px; border-radius: 16px; background: #eaf0ff; color: #5c6a82; font-size: 9px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.customer-help-demo-badge i { display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: #e38c21; }
+.customer-help-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.customer-help-eyebrow { color: #a85e00; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.customer-help-header h1 { margin: 5px 0; color: #17243a; font-size: clamp(27px, 3vw, 36px); letter-spacing: -.025em; }
+.customer-help-header p { margin: 0; color: #68768b; font-size: 12px; }
+.customer-help-header-icon { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border-radius: 12px; background: #ffead6; color: #a85e00; }
+.customer-help-header-icon .material-symbols-outlined { font-size: 25px; }
+.customer-help-quick-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.customer-help-quick-links > a { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 11px; border: 1px solid #e3e8f0; border-radius: 9px; background: white; color: #a85e00; text-decoration: none; }
+.customer-help-quick-links > a:hover { border-color: #f1c58e; background: #fffaf4; }
+.customer-help-quick-links > a > .material-symbols-outlined:first-child { flex: 0 0 auto; font-size: 19px; }
+.customer-help-quick-links > a > span:nth-child(2) { min-width: 0; flex: 1; }
+.customer-help-quick-links strong, .customer-help-quick-links small { display: block; }
+.customer-help-quick-links strong { color: #29384e; font-size: 10px; }
+.customer-help-quick-links small { margin-top: 3px; color: #7b8799; font-size: 8px; }
+.customer-help-quick-links .help-link-arrow { color: #9b5a0b; font-size: 15px; }
+.customer-help-confirmation { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 13px; padding: 12px; border: 1px solid #b9dfc8; border-radius: 9px; background: #effaf3; color: #266b43; }
+.customer-help-confirmation > .material-symbols-outlined { flex: 0 0 auto; font-size: 20px; }
+.customer-help-confirmation > div { flex: 1; }
+.customer-help-confirmation strong { font-size: 11px; }
+.customer-help-confirmation p { margin: 4px 0 0; color: #4e6b59; font-size: 9px; line-height: 1.5; }
+.customer-help-confirmation small { display: block; margin-top: 4px; color: #986400; font-size: 8px; }
+.customer-help-confirmation > button { display: grid; width: 27px; height: 27px; flex: 0 0 auto; place-items: center; border: 0; border-radius: 5px; background: transparent; color: #4d7259; cursor: pointer; }
+.customer-help-confirmation > button:hover { background: #daf0e1; }
+.customer-help-main-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); align-items: start; gap: 13px; }
+.customer-help-faq-panel, .customer-help-request-panel, .customer-help-history { min-width: 0; padding: 15px; border: 1px solid #e3e8f0; border-radius: 11px; background: #fff; box-shadow: 0 2px 10px #17243a08; }
+.customer-help-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.customer-help-section-heading > div { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.customer-help-section-heading > div > .material-symbols-outlined { flex: 0 0 auto; color: #a85e00; font-size: 20px; }
+.customer-help-section-heading h2 { margin: 0; color: #26344a; font-size: 14px; }
+.customer-help-section-heading p { margin: 3px 0 0; color: #7a879a; font-size: 9px; }
+.customer-help-faq-count { flex: 0 0 auto; padding: 5px 7px; border-radius: 13px; background: #eaf0ff; color: #5d6b81; font-size: 8px; font-weight: 700; }
+.customer-help-topic-tabs { display: flex; gap: 5px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 3px; }
+.customer-help-topic-tabs button { flex: 0 0 auto; padding: 6px 8px; border: 0; border-radius: 6px; background: #f0f3f8; color: #66748a; font: inherit; font-size: 8px; cursor: pointer; }
+.customer-help-topic-tabs button.is-active { background: #131b2e; color: white; font-weight: 700; }
+.customer-help-faq-list { display: grid; gap: 6px; }
+.customer-help-faq { border: 1px solid #e7ebf1; border-radius: 8px; background: #fff; }
+.customer-help-faq.is-open { border-color: #e7d2b7; background: #fffdfa; }
+.customer-help-faq h3 { margin: 0; }
+.customer-help-faq h3 button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border: 0; background: transparent; color: #2e3d52; font: inherit; font-size: 10px; font-weight: 700; text-align: left; cursor: pointer; }
+.customer-help-faq h3 button .material-symbols-outlined { flex: 0 0 auto; color: #a85e00; font-size: 17px; }
+.customer-help-faq > p { margin: -2px 10px 10px; color: #65738a; font-size: 9px; line-height: 1.6; }
+.customer-help-guidance { display: flex; align-items: flex-start; gap: 8px; margin-top: 11px; padding: 10px; border-radius: 8px; background: #eaf0ff; }
+.customer-help-guidance > .material-symbols-outlined { flex: 0 0 auto; color: #a85e00; font-size: 18px; }
+.customer-help-guidance strong { color: #35445c; font-size: 9px; }
+.customer-help-guidance p { margin: 4px 0 0; color: #64728a; font-size: 8px; line-height: 1.5; }
+.customer-help-side-column { display: grid; gap: 12px; }
+.customer-help-request-form { display: grid; gap: 11px; }
+.customer-help-request-form label { display: flex; flex-direction: column; gap: 5px; color: #344258; font-size: 9px; font-weight: 700; }
+.customer-help-request-form input, .customer-help-request-form select, .customer-help-request-form textarea { box-sizing: border-box; width: 100%; min-height: 37px; padding: 9px 10px; border: 1px solid #dce3ec; border-radius: 7px; outline: 0; background: #f7f9fc; color: #26344a; font: inherit; font-size: 9px; font-weight: 400; }
+.customer-help-request-form textarea { min-height: 88px; resize: vertical; line-height: 1.5; }
+.customer-help-request-form input:focus, .customer-help-request-form select:focus, .customer-help-request-form textarea:focus { border-color: #a85e00; box-shadow: 0 0 0 3px #fe932c29; background: white; }
+.customer-help-request-form input::placeholder, .customer-help-request-form textarea::placeholder { color: #929eae; }
+.customer-help-form-error { margin: -5px 0 0; color: #b42318; font-size: 9px; }
+.customer-help-form-note { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: #6e7b90; font-size: 8px; line-height: 1.5; }
+.customer-help-form-note .material-symbols-outlined { flex: 0 0 auto; color: #a85e00; font-size: 15px; }
+.customer-help-submit { display: flex; min-height: 39px; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 7px; background: #904d00; color: white; font: inherit; font-size: 9px; font-weight: 700; cursor: pointer; }
+.customer-help-submit:hover { background: #a85e00; }
+.customer-help-submit:disabled { opacity: .65; cursor: wait; }
+.customer-help-submit .material-symbols-outlined { font-size: 16px; }
+.customer-help-contact-panel { display: flex; align-items: flex-start; gap: 10px; padding: 13px; border-radius: 9px; background: #131b2e; color: white; }
+.customer-help-contact-icon { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 8px; background: #904d00; color: #fff; font-size: 18px; }
+.customer-help-contact-panel h2 { margin: 4px 0; font-size: 12px; }
+.customer-help-contact-panel p { margin: 5px 0; color: #c4cbd7; font-size: 8px; }
+.customer-help-contact-panel strong { color: #ffad4a; font-size: 12px; }
+.customer-help-contact-panel small { display: block; margin-top: 6px; color: #bac3d1; font-size: 8px; line-height: 1.5; }
+.customer-help-history { margin-top: 13px; }
+.customer-help-history-list { display: grid; gap: 7px; }
+.customer-help-history-item { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: start; gap: 9px; padding: 10px; border: 1px solid #e8ecf2; border-radius: 8px; background: #fff; }
+.customer-help-history-icon { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 8px; background: #eaf0ff; color: #536b89; }
+.customer-help-history-icon .material-symbols-outlined { font-size: 17px; }
+.customer-help-history-main { min-width: 0; }
+.customer-help-history-main > div { display: flex; flex-wrap: wrap; gap: 8px; color: #a85e00; font-size: 8px; font-weight: 700; }
+.customer-help-history-main > div strong { color: #718097; font-weight: 500; }
+.customer-help-history-main h3 { margin: 4px 0; color: #28374d; font-size: 10px; }
+.customer-help-history-main p { margin: 0; color: #728096; font-size: 8px; line-height: 1.45; }
+.customer-help-history-main time { display: block; margin-top: 5px; color: #8893a3; font-size: 8px; }
+.customer-help-admin-response { margin-top: 8px; padding: 8px; border-left: 3px solid #a85e00; border-radius: 0 6px 6px 0; background: #fff8ed; }
+.customer-help-admin-response strong { display: block; margin-bottom: 4px; color: #714306; font-size: 8px; }
+.customer-help-admin-response p { color: #5f6470; }
+.customer-help-history-status { padding: 4px 6px; border-radius: 12px; background: #fff0d8; color: #8f6108; font-size: 7px; font-weight: 700; text-align: center; }
+.customer-help-empty { padding: 20px; color: #778398; font-size: 9px; text-align: center; }
+.customer-help-history-state { margin: 0; padding: 16px 10px; color: #68768b; font-size: 9px; text-align: center; }
+.customer-help-history-error { color: #b42318; }
+.customer-help-history-error p { margin: 0 0 8px; }
+.customer-help-history-error button { padding: 7px 10px; border: 1px solid #dce3ec; border-radius: 6px; background: #fff; color: #344258; font: inherit; font-size: 9px; font-weight: 700; cursor: pointer; }
+.customer-help-history-error button:hover { border-color: #a85e00; color: #a85e00; }
+.customer-help-disclaimer { display: flex; align-items: flex-start; gap: 7px; margin: 12px 0 0; padding: 9px 11px; border-radius: 8px; background: #f1f4f9; color: #6b788e; font-size: 8px; line-height: 1.5; }
+.customer-help-disclaimer .material-symbols-outlined { flex: 0 0 auto; color: #a85e00; font-size: 15px; }
+
+@media (max-width: 850px) {
+  .customer-help-main-grid { grid-template-columns: minmax(0, 1fr); }
+  .customer-help-side-column { grid-template-columns: minmax(0, 1.2fr) minmax(200px, .8fr); align-items: start; }
+}
+@media (max-width: 600px) {
+  .customer-help-breadcrumb { gap: 5px; }
+  .customer-help-demo-badge { width: 100%; margin-left: 0; }
+  .customer-help-header { align-items: flex-start; }
+  .customer-help-header p { max-width: 310px; font-size: 10px; line-height: 1.5; }
+  .customer-help-header-icon { width: 40px; height: 40px; }
+  .customer-help-quick-links { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .customer-help-quick-links > a { padding: 9px; }
+  .customer-help-main-grid { gap: 9px; }
+  .customer-help-side-column { grid-template-columns: minmax(0, 1fr); }
+  .customer-help-faq-panel, .customer-help-request-panel, .customer-help-history { padding: 12px; }
+  .customer-help-section-heading h2 { font-size: 12px; }
+  .customer-help-topic-tabs { margin-right: -3px; }
+  .customer-help-topic-tabs button { font-size: 8px; }
+  .customer-help-faq h3 button { padding: 9px; font-size: 9px; }
+  .customer-help-history-item { grid-template-columns: 30px minmax(0, 1fr); gap: 7px; padding: 9px; }
+  .customer-help-history-icon { width: 29px; height: 29px; }
+  .customer-help-history-status { grid-column: 2; justify-self: start; }
+}

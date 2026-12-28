@@ -1,0 +1,63 @@
+# Keep local environment variables and database credentials out of version control.
+.env
+.env.*
+!.env.example
+backend/.env
+!backend/.env.example
+backend/private_documents/
+
+# Local databases, backups and logs
+backups/
+server_logs/
+*.dump
+*.log
+*.sql
+
+# Python environment and cache
+**/.venv/
+**/venv/
+**/__pycache__/
+*.pyc
+
+# Frontend dependencies and build output
+**/node_modules/
+**/dist/
+
+
+# Local databases, backups and logs
+backups/
+server_logs/
+*.dump
+*.log
+*.sql
+
+# Python environment and cache
+**/.venv/
+**/venv/
+**/__pycache__/
+*.pyc
+
+# Frontend dependencies and build output
+**/node_modules/
+**/dist/
+
+
+# Local backups and development reports
+*.backup
+*_review.txt
+*_review*.txt
+*_errors.txt
+test_output.txt
+.vscode/
+
+# Temporary code backups
+*.bak
+*.bak.*
+
+# Temporary code backups
+*.bak
+*.bak.*
+
+# Temporary code backups
+*.bak
+*.bak.*

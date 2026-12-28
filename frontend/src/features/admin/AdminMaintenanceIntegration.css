@@ -1,0 +1,93 @@
+.maintenance-date-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #eff1f4;
+  background: #fff;
+}
+
+.maintenance-date-filters label {
+  display: grid;
+  gap: 4px;
+  color: #687588;
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.maintenance-date-filters input,
+.maintenance-date-filters select {
+  min-width: 145px;
+  padding: 7px;
+  border: 1px solid #e2e6eb;
+  border-radius: 6px;
+  color: #354257;
+  font: inherit;
+}
+
+.maintenance-reported {
+  background: #eef1f4;
+  color: #596575;
+}
+
+.maintenance-assigned,
+.maintenance-in-progress {
+  background: #ffeadb;
+  color: #a95e1b;
+}
+
+.maintenance-resolved {
+  background: #e8f5ed;
+  color: #378050;
+}
+
+.maintenance-cancelled {
+  background: #f0f1f3;
+  color: #67717e;
+}
+
+.admin-maintenance-page button:disabled,
+.admin-maintenance-page select:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+@media (max-width: 700px) {
+  .maintenance-date-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .maintenance-date-filters input {
+    box-sizing: border-box;
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .portal-shell.is-maintenance {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .portal-shell.is-maintenance > .portal-sidebar {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  .portal-shell.is-maintenance > .portal-content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .portal-shell.is-maintenance .admin-maintenance-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1500px;
+  }
+}

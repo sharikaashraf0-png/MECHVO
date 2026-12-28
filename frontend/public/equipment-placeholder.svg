@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">Construction equipment placeholder</title>
+  <desc id="description">Neutral illustration of an excavator on a construction site.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6f8fb"/>
+      <stop offset="1" stop-color="#e6ebf1"/>
+    </linearGradient>
+    <linearGradient id="machine" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f5a044"/>
+      <stop offset="1" stop-color="#d8750b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#sky)"/>
+  <path d="M0 500h1200v200H0z" fill="#d5dde5"/>
+  <path d="M0 535c170-34 288-7 432-29s275-19 390 4 238 8 378-13v203H0z" fill="#c2ccd6"/>
+  <path d="M83 606h1034" fill="none" stroke="#aab6c2" stroke-dasharray="18 18" stroke-width="5"/>
+  <ellipse cx="624" cy="556" rx="286" ry="38" fill="#344255" opacity=".14"/>
+  <path d="M429 486h373l57 48-40 45H425l-46-35z" fill="#263445"/>
+  <path d="M442 493h337l38 35H423z" fill="#44546a"/>
+  <circle cx="473" cy="536" r="20" fill="#aab6c2"/>
+  <circle cx="531" cy="536" r="20" fill="#aab6c2"/>
+  <circle cx="589" cy="536" r="20" fill="#aab6c2"/>
+  <circle cx="647" cy="536" r="20" fill="#aab6c2"/>
+  <circle cx="705" cy="536" r="20" fill="#aab6c2"/>
+  <circle cx="763" cy="536" r="20" fill="#aab6c2"/>
+  <path d="M456 474h271l45 44H430z" fill="url(#machine)"/>
+  <path d="M477 399h181l51 79H449z" fill="#e88a22"/>
+  <path d="M516 337h119l38 76H500z" fill="#38485c"/>
+  <path d="M538 349h72l23 49h-95z" fill="#b9d1e2"/>
+  <path d="M580 339l26-96 109-73 26 20-89 84-17 68z" fill="#44546a"/>
+  <path d="M713 170l27-19 145 79-13 28-123-56z" fill="#56677d"/>
+  <path d="M855 225l109 85-18 25-115-67z" fill="#44546a"/>
+  <path d="M941 303l94 22-12 42-113-20-20-28z" fill="#344255"/>
+  <path d="M986 327l45-8 38 55-22 20-53-16z" fill="#d2dbe3"/>
+  <path d="M355 475h102l42 48H365l-47-19z" fill="#d8750b"/>
+  <path d="M350 468l-92 43 23 32 121-39z" fill="#e88a22"/>
+  <path d="M262 509l-94 39 15 34 115-34z" fill="#44546a"/>
+  <path d="M193 552l-69 25 15 32 67-8 27-27z" fill="#344255"/>
+  <circle cx="414" cy="480" r="11" fill="#fff1df"/>
+  <circle cx="749" cy="483" r="11" fill="#fff1df"/>
+  <g fill="#8b98a8" opacity=".8">
+    <path d="M150 428h12v68h-12zM126 449h60v9h-60z"/>
+    <path d="M1032 437h12v59h-12zM1011 454h54v8h-54z"/>
+  </g>
+</svg>

@@ -1,0 +1,94 @@
+.customer-mobilizations-page {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  color: #242d33;
+  font-family: 'Hanken Grotesk', Arial, sans-serif;
+}
+
+.customer-mobilizations-page *,
+.customer-mobilizations-page *::before,
+.customer-mobilizations-page *::after { box-sizing: border-box; }
+
+.customer-mobilizations-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; color: #758197; font-size: 11px; }
+.customer-mobilizations-breadcrumb strong { color: #26344a; }
+.customer-mobilizations-breadcrumb a { color: #92520f; text-decoration: none; }
+.customer-mobilizations-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+.customer-mobilizations-eyebrow,.customer-mobilization-kicker { color: #a85e00; font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.customer-mobilizations-header h1 { margin: 6px 0; color: #202a32; font-family: 'Space Grotesk', sans-serif; font-size: clamp(27px, 3vw, 36px); letter-spacing: -.03em; }
+.customer-mobilizations-header p { margin: 0; color: #68768b; font-size: 13px; }
+.customer-mobilizations-live { display: inline-flex; align-items: center; gap: 7px; color: #68768b; font-size: 10px; white-space: nowrap; }
+.customer-mobilizations-live i { width: 7px; height: 7px; border-radius: 50%; background: #26a77a; }
+.customer-mobilizations-list { display: grid; gap: 12px; }
+.customer-mobilization-list-card,.customer-mobilization-card { border: 1px solid #e3e8ef; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px #17243a08; }
+.customer-mobilization-list-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 20px; padding: 18px; }
+.customer-mobilization-list-card h2 { margin: 5px 0 3px; color: #26344a; font-size: 17px; }
+.customer-mobilization-list-card p { margin: 0; color: #748197; font-size: 12px; }
+.customer-mobilization-list-card > a { display: inline-flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; padding-top: 11px; border-top: 1px solid #edf0f4; color: #92520f; font-size: 12px; font-weight: 800; text-decoration: none; }
+.customer-mobilization-list-card > a:hover,.customer-mobilizations-back:hover { text-decoration: underline; }
+.customer-mobilization-status { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 20px; background: #fff3d9; color: #986016; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.customer-mobilization-status.status-dispatched { background: #eaf2f7; color: #456b80; }
+.customer-mobilization-status.status-delivered,.customer-mobilization-status.status-return-scheduled { background: #e8f5ee; color: #32745e; }
+.customer-mobilization-status.status-collected,.customer-mobilization-status.status-returned { background: #edf1f7; color: #53647d; }
+.customer-mobilization-status.status-cancelled { background: #ffebeb; color: #a83232; }
+.customer-mobilizations-empty { display: grid; justify-items: center; gap: 8px; padding: 48px 20px; border: 1px dashed #cbd5e2; border-radius: 12px; background: #fff; text-align: center; }
+.customer-mobilizations-empty > .material-symbols-outlined { color: #a85e00; font-size: 36px; }
+.customer-mobilizations-empty h2 { margin: 0; color: #26344a; font-size: 17px; }
+.customer-mobilizations-empty p { max-width: 470px; margin: 0; color: #748197; font-size: 12px; line-height: 1.6; }
+.customer-mobilizations-empty a,.customer-mobilizations-back { color: #92520f; font-size: 12px; font-weight: 800; text-decoration: none; }
+.customer-mobilizations-back { display: inline-block; margin-bottom: 14px; }
+.customer-mobilization-card { overflow: hidden; }
+.customer-mobilization-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px; border-bottom: 1px solid #edf0f4; }
+.customer-mobilization-card-header h2 { margin: 5px 0; color: #26344a; font-size: 20px; }
+.customer-mobilization-card-header p { margin: 0; color: #748197; font-size: 12px; }
+.customer-mobilization-destination { display: flex; align-items: flex-start; gap: 10px; margin: 16px 20px; padding: 12px; border: 1px solid #f1ddc3; border-radius: 9px; background: #fff8ef; }
+.customer-mobilization-destination > .material-symbols-outlined { color: #a85e00; font-size: 20px; }
+.customer-mobilization-destination small,.customer-mobilization-destination strong { display: block; }
+.customer-mobilization-destination small { color: #8a7256; font-size: 10px; }
+.customer-mobilization-destination strong { margin-top: 3px; color: #4a4034; font-size: 12px; overflow-wrap: anywhere; }
+.customer-mobilization-timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 20px 18px; }
+.customer-mobilization-milestone { display: flex; align-items: flex-start; gap: 10px; min-width: 0; padding: 12px; border: 1px solid #e8ecf1; border-radius: 9px; background: #fbfcfd; }
+.customer-mobilization-milestone-icon { display: grid; flex: 0 0 auto; width: 31px; height: 31px; place-items: center; border-radius: 8px; background: #fff0dd; color: #a85e00; }
+.customer-mobilization-milestone-icon .material-symbols-outlined { font-size: 17px; }
+.customer-mobilization-milestone > div { display: grid; gap: 4px; min-width: 0; }
+.customer-mobilization-milestone strong { margin-bottom: 1px; color: #344258; font-size: 12px; }
+.customer-mobilization-milestone span:not(.customer-mobilization-milestone-icon) { color: #748197; font-size: 10px; overflow-wrap: anywhere; }
+.customer-mobilization-milestone .is-complete { color: #28714e !important; font-weight: 700; }
+.customer-mobilization-inspections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 0 20px 18px; }
+.customer-mobilization-inspection { display: flex; align-items: flex-start; gap: 8px; padding: 11px; border-radius: 8px; background: #f3f6fa; }
+.customer-mobilization-inspection > .material-symbols-outlined { color: #63816f; font-size: 18px; }
+.customer-mobilization-inspection strong,.customer-mobilization-inspection span:not(.material-symbols-outlined) { display: block; }
+.customer-mobilization-inspection strong { color: #344258; font-size: 11px; }
+.customer-mobilization-inspection div span { margin-top: 3px; color: #748197; font-size: 10px; }
+.customer-mobilization-acknowledgment { margin: 0 20px 20px; padding: 15px; border: 1px solid #f0dfc7; border-radius: 10px; background: #fffaf3; }
+.customer-mobilization-ack-heading { display: flex; align-items: flex-start; gap: 9px; }
+.customer-mobilization-ack-heading > .material-symbols-outlined { color: #a85e00; font-size: 20px; }
+.customer-mobilization-ack-heading h3 { margin: 0; color: #344258; font-size: 14px; }
+.customer-mobilization-ack-heading p { margin: 4px 0 12px; color: #796a58; font-size: 10px; line-height: 1.5; }
+.customer-mobilization-acknowledgment form { display: grid; gap: 10px; }
+.customer-mobilization-acknowledgment label { display: grid; gap: 5px; color: #566477; font-size: 11px; font-weight: 700; }
+.customer-mobilization-acknowledgment select,.customer-mobilization-acknowledgment textarea { width: 100%; padding: 9px 10px; border: 1px solid #dedfe2; border-radius: 7px; background: #fff; color: #344258; font: inherit; font-size: 12px; }
+.customer-mobilization-acknowledgment textarea { resize: vertical; }
+.customer-mobilization-acknowledgment form button,.customer-mobilizations-state-error button { justify-self: start; min-height: 38px; padding: 0 13px; border: 0; border-radius: 7px; background: #d98722; color: #fff; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
+.customer-mobilization-acknowledgment form button:disabled,.customer-mobilizations-state-error button:disabled { opacity: .6; cursor: wait; }
+.customer-mobilization-error,.customer-mobilization-success { margin: 0; padding: 9px 10px; border-radius: 7px; font-size: 11px; }
+.customer-mobilization-error { background: #ffebeb; color: #a83232; }
+.customer-mobilization-success { margin-top: 8px; background: #e8f5ee; color: #286644; }
+.customer-mobilizations-state { margin: 0; padding: 16px; border-radius: 9px; background: #fff; color: #68768b; font-size: 12px; }
+.customer-mobilizations-state-error { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border: 1px solid #f0caca; background: #fff4f4; color: #a83232; }
+.customer-mobilizations-state-error p { flex: 1 1 100%; margin: 0; }
+.customer-mobilizations-state-error a { color: #8e2929; font-size: 11px; font-weight: 800; }
+
+@media (max-width: 700px) {
+  .customer-mobilizations-header { align-items: flex-start; flex-direction: column; }
+  .customer-mobilization-card-header { flex-direction: column-reverse; gap: 9px; padding: 16px; }
+  .customer-mobilization-destination { margin: 13px 16px; }
+  .customer-mobilization-timeline,.customer-mobilization-inspections { grid-template-columns: 1fr; padding-right: 16px; padding-left: 16px; }
+  .customer-mobilization-acknowledgment { margin: 0 16px 16px; }
+}
+
+@media (max-width: 430px) {
+  .customer-mobilizations-breadcrumb { gap: 5px; font-size: 10px; }
+  .customer-mobilization-list-card { padding: 14px; }
+  .customer-mobilization-list-card h2 { font-size: 15px; }
+  .customer-mobilization-status { font-size: 9px; }
+}

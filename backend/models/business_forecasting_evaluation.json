@@ -1,0 +1,161 @@
+{
+  "training_source": "synthetic",
+  "production_approved": false,
+  "dataset_rows": 648,
+  "categories": 9,
+  "months": 72,
+  "train_period": [
+    "2021-01",
+    "2024-12"
+  ],
+  "validation_period": [
+    "2025-01",
+    "2025-12"
+  ],
+  "test_period": [
+    "2026-01",
+    "2026-12"
+  ],
+  "models": {
+    "rental_demand": {
+      "target": "rental_demand",
+      "algorithm": "XGBoost Poisson Regression",
+      "selected_reg_lambda": 100.0,
+      "test_metrics": {
+        "mae": 2.7702,
+        "rmse": 3.759,
+        "r2": 0.753
+      },
+      "baseline_metrics": {
+        "mae": 3.4722,
+        "rmse": 4.5123,
+        "r2": 0.6441
+      },
+      "beats_baseline_mae": true,
+      "training_source": "synthetic",
+      "production_approved": false,
+      "training_rows": 432,
+      "validation_rows": 108,
+      "test_rows": 108,
+      "evaluation_type": "One-month-ahead synthetic scenario test",
+      "validation_candidates": [
+        {
+          "alpha": 0.01,
+          "validation_mae": 3.0353
+        },
+        {
+          "alpha": 0.1,
+          "validation_mae": 3.0782
+        },
+        {
+          "alpha": 1.0,
+          "validation_mae": 3.0668
+        },
+        {
+          "alpha": 10.0,
+          "validation_mae": 3.0345
+        },
+        {
+          "alpha": 100.0,
+          "validation_mae": 2.9976
+        }
+      ]
+    },
+    "revenue": {
+      "target": "revenue",
+      "algorithm": "XGBoost Gradient Boosted Regression",
+      "selected_reg_lambda": 10.0,
+      "test_metrics": {
+        "mae": 67513.2656,
+        "rmse": 106056.7052,
+        "r2": 0.6888
+      },
+      "baseline_metrics": {
+        "mae": 119711.131,
+        "rmse": 178039.6532,
+        "r2": 0.123
+      },
+      "beats_baseline_mae": true,
+      "training_source": "synthetic",
+      "production_approved": false,
+      "training_rows": 432,
+      "validation_rows": 108,
+      "test_rows": 108,
+      "evaluation_type": "One-month-ahead synthetic scenario test",
+      "validation_candidates": [
+        {
+          "alpha": 0.01,
+          "validation_mae": 68765.7101
+        },
+        {
+          "alpha": 0.1,
+          "validation_mae": 68540.9382
+        },
+        {
+          "alpha": 1.0,
+          "validation_mae": 66880.0394
+        },
+        {
+          "alpha": 10.0,
+          "validation_mae": 66068.2535
+        },
+        {
+          "alpha": 100.0,
+          "validation_mae": 69835.2112
+        }
+      ]
+    },
+    "profit": {
+      "target": "profit",
+      "algorithm": "XGBoost Gradient Boosted Regression",
+      "selected_reg_lambda": 100.0,
+      "test_metrics": {
+        "mae": 27993.8168,
+        "rmse": 45760.1709,
+        "r2": 0.6654
+      },
+      "baseline_metrics": {
+        "mae": 55897.9444,
+        "rmse": 87602.3956,
+        "r2": -0.2263
+      },
+      "beats_baseline_mae": true,
+      "training_source": "synthetic",
+      "production_approved": false,
+      "training_rows": 432,
+      "validation_rows": 108,
+      "test_rows": 108,
+      "evaluation_type": "One-month-ahead synthetic scenario test",
+      "validation_candidates": [
+        {
+          "alpha": 0.01,
+          "validation_mae": 27575.6576
+        },
+        {
+          "alpha": 0.1,
+          "validation_mae": 27800.1679
+        },
+        {
+          "alpha": 1.0,
+          "validation_mae": 26712.1699
+        },
+        {
+          "alpha": 10.0,
+          "validation_mae": 26119.0933
+        },
+        {
+          "alpha": 100.0,
+          "validation_mae": 25997.8817
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Training targets are simulated.",
+    "Actual fleet counts and rates seed the simulation.",
+    "Future market and expense inputs are assumptions.",
+    "Synthetic test metrics are not real-world accuracy.",
+    "Profit represents simulated operating profit before tax.",
+    "Not approved for business decisions."
+  ]
+}

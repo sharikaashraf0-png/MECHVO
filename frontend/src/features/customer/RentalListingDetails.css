@@ -1,0 +1,61 @@
+.rental-listing-details-page{width:100%;max-width:1320px;margin:0 auto;padding:clamp(16px,2.5vw,30px);color:#18263a}
+.rental-details-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:9px 12px;border:1px solid #e1e7ee;border-radius:8px;background:#fff;color:#344154;font-size:13px;font-weight:650;text-decoration:none}
+.rental-details-back:hover{border-color:#fe932c;color:#904d00}
+.rental-details-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);align-items:start;gap:22px}
+.rental-details-main{min-width:0;display:grid;gap:16px}
+.rental-details-photo{height:clamp(280px,42vw,540px);overflow:hidden;border:1px solid #e3e9f0;border-radius:13px;background:#edf1f5;box-shadow:0 3px 14px #1725360a}
+.rental-details-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.rental-details-information,.rental-details-booking{min-width:0;padding:clamp(18px,2.5vw,28px);border:1px solid #e3e9f0;border-radius:13px;background:#fff;box-shadow:0 3px 14px #1725360a}
+.rental-details-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.rental-details-tags span{padding:5px 10px;border-radius:999px;background:#f1f4f8;color:#506077;font-size:11px;font-weight:700}
+.rental-details-information h1{margin:0;color:#172536;font-size:clamp(25px,3.2vw,38px);line-height:1.18;letter-spacing:-.025em}
+.rental-details-description{margin-top:20px}
+.rental-details-description h2{margin:0 0 7px;font-size:15px}
+.rental-details-description p{margin:0;color:#637187;font-size:14px;line-height:1.65;white-space:pre-line}
+.rental-details-description .rental-details-description-missing{color:#758197;font-style:italic}
+.rental-details-availability{display:flex;align-items:flex-start;gap:11px;margin-top:22px;padding:14px;border-radius:10px;background:#f5f7fa}
+.rental-details-availability>.material-symbols-outlined{color:#758197;font-size:20px}
+.rental-details-availability>.material-symbols-outlined.is-available{color:#168358}
+.rental-details-availability h2{margin:0;font-size:14px}
+.rental-details-availability p{margin:4px 0 0;color:#637187;font-size:12px;line-height:1.5}
+.rental-details-booking{position:sticky;top:20px;display:flex;flex-direction:column;align-items:flex-start}
+.rental-details-kicker{color:#768398;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.rental-details-price{margin-top:8px;color:#904d00;font-size:clamp(28px,3vw,36px);line-height:1.15}
+.rental-details-price-unit{margin-top:3px;color:#758197;font-size:12px}
+.rental-details-booking dl{display:grid;width:100%;gap:0;margin:20px 0;padding:5px 0;border-top:1px solid #edf0f4;border-bottom:1px solid #edf0f4}
+.rental-details-booking dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0}
+.rental-details-booking dt{color:#768398;font-size:12px}
+.rental-details-booking dd{margin:0;color:#344154;font-size:12px;font-weight:650;text-align:right}
+.rental-details-book-button{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;gap:8px;border:0;border-radius:8px;background:#fe932c;color:#fff;font:inherit;font-size:14px;font-weight:750;text-decoration:none;cursor:pointer}
+.rental-details-book-button:hover{background:#d97706}
+.rental-details-book-button:disabled{background:#e4e8ed;color:#68768a;cursor:not-allowed}
+.rental-details-book-note{margin:10px 0 0;color:#758197;font-size:11px;line-height:1.5}
+.rental-listing-detail-state{display:grid;justify-items:start;gap:10px;max-width:760px;margin:20px auto;padding:clamp(22px,4vw,38px);border:1px solid #e3e9f0;border-radius:12px;background:#fff;color:#18263a}
+.rental-listing-detail-state h1,.rental-listing-detail-state p{margin:0}
+.rental-listing-detail-state p{color:#637187;line-height:1.55}
+.rental-listing-detail-state button,.rental-listing-detail-state a{padding:10px 14px;border:0;border-radius:8px;background:#172536;color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+@media(max-width:820px){.rental-details-layout{grid-template-columns:minmax(0,1fr)}.rental-details-booking{position:static}.rental-details-photo{height:clamp(250px,55vw,440px)}}
+@media(max-width:560px){.rental-listing-details-page{padding:14px}.rental-details-layout,.rental-details-main{gap:12px}.rental-details-back{margin-bottom:14px}.rental-details-photo{height:250px}.rental-details-booking{padding:18px}.rental-details-information{padding:18px}.rental-details-information h1{font-size:25px}}
+.verified-equipment-documents{margin-top:18px;padding:13px;border:1px solid #dce8e1;border-radius:10px;background:#fbfdfb}
+.verified-equipment-documents>header>div{display:flex;align-items:center;gap:7px;color:#287049}
+.verified-equipment-documents>header .material-symbols-outlined{font-size:19px}
+.verified-equipment-documents>header h2{margin:0;color:#263d31;font-size:14px}
+.verified-equipment-documents>header p{margin:4px 0 0;color:#738477;font-size:10px}
+.verified-equipment-documents ul{display:grid;gap:7px;margin:12px 0 0;padding:0;list-style:none}
+.verified-equipment-documents li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:7px;padding:9px;border:1px solid #e5ece7;border-radius:7px;background:#fff}
+.verified-equipment-documents li>div{display:grid;gap:4px;min-width:0}
+.verified-equipment-documents li strong{overflow-wrap:anywhere;color:#344438;font-size:10px}
+.verified-equipment-documents li span{display:flex;flex-wrap:wrap;gap:6px;color:#728075;font-size:9px}
+.verified-equipment-documents li b{color:#a34e09;font-size:8px}
+.verified-equipment-documents li button{padding:6px 8px;border:1px solid #dce8e1;border-radius:6px;background:#f5faf6;color:#356048;font:inherit;font-size:9px;font-weight:650;cursor:pointer}
+.verified-equipment-document-preview{position:fixed;z-index:150;inset:0;display:grid;place-items:center;padding:20px;background:#17253699}
+.verified-equipment-document-preview>section{display:flex;width:min(900px,100%);height:min(85vh,760px);flex-direction:column;overflow:hidden;border-radius:10px;background:#fff}
+.verified-equipment-document-preview header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #e5eaf1;color:#27364b;font-size:12px}
+.verified-equipment-document-preview header button{width:28px;height:28px;border:0;border-radius:6px;background:#f1f4f8;font-size:20px;cursor:pointer}
+.verified-equipment-document-preview iframe{flex:1;width:100%;border:0}
+.verified-equipment-document-preview img{width:100%;min-height:0;flex:1;object-fit:contain}
+.verified-equipment-documents-error{color:#788477;font-size:10px}
+@media(max-width:520px){.verified-equipment-documents li{grid-template-columns:1fr auto auto}.verified-equipment-documents li>div{grid-column:1/-1}}
+.rental-details-documents-note{margin-top:16px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:9px;background:#f8fafc}
+.rental-details-documents-note h2{margin:0;color:#26364a;font-size:13px}
+.rental-details-documents-note p{margin:5px 0 0;color:#64748b;font-size:11px;line-height:1.5}

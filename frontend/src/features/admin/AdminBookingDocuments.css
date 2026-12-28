@@ -1,0 +1,27 @@
+.admin-booking-documents{margin:14px 0;padding:12px;border:1px solid #e4eaf2;border-radius:10px;background:#fbfcfe}
+.admin-booking-documents>header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.admin-booking-documents>header p{margin:0 0 3px;color:#94500a;font-size:8px;font-weight:800;letter-spacing:.1em}
+.admin-booking-documents>header h3{margin:0;color:#26364b;font-size:14px}
+.admin-booking-documents>header span:not(.admin-booking-documents-count){display:block;margin-top:4px;color:#748197;font-size:9px}
+.admin-booking-documents-count{display:grid;min-width:24px;height:24px;place-items:center;border-radius:50%;background:#fff0e1;color:#995000;font-size:10px;font-weight:800}
+.admin-booking-document-upload{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(160px,1.2fr) auto;align-items:end;gap:8px;padding:9px;border:1px solid #e7ebf1;border-radius:8px;background:#fff}
+.admin-booking-document-upload label{display:grid;min-width:0;gap:5px;color:#536176;font-size:9px;font-weight:700}
+.admin-booking-document-upload select,.admin-booking-document-upload input{box-sizing:border-box;width:100%;min-width:0;padding:7px;border:1px solid #dfe5ed;border-radius:6px;background:#fff;color:#344258;font:inherit;font-size:9px}
+.admin-booking-document-upload .admin-booking-document-file small{overflow:hidden;color:#8290a1;font-size:8px;font-weight:400;text-overflow:ellipsis;white-space:nowrap}
+.admin-booking-document-upload button,.admin-booking-document-state button{padding:8px 10px;border:0;border-radius:6px;background:#995000;color:#fff;font:inherit;font-size:9px;font-weight:700;cursor:pointer}
+.admin-booking-document-upload button:disabled,.admin-booking-document-actions button:disabled{opacity:.55;cursor:wait}
+.admin-booking-document-progress{width:100%;height:5px;margin-top:7px;accent-color:#995000}
+.admin-booking-document-list{display:grid;gap:7px;margin:9px 0 0;padding:0;list-style:none}
+.admin-booking-document-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px;border:1px solid #e7ebf1;border-radius:8px;background:#fff}
+.admin-booking-document-meta{display:grid;min-width:0;gap:4px}
+.admin-booking-document-meta strong{overflow-wrap:anywhere;color:#344258;font-size:9px}
+.admin-booking-document-meta span,.admin-booking-document-meta small{color:#7c899a;font-size:8px}
+.admin-booking-document-actions{display:flex;gap:4px}
+.admin-booking-document-actions button{padding:6px 7px;border:1px solid #dfe5ed;border-radius:6px;background:#f7f9fc;color:#43536b;font:inherit;font-size:8px;cursor:pointer}
+.admin-booking-document-actions button.is-delete{border-color:#f3d7d4;background:#fff5f4;color:#a43c35}
+.admin-booking-document-empty,.admin-booking-document-error,.admin-booking-document-success{margin:9px 0 0;color:#788597;font-size:9px}
+.admin-booking-document-state{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:8px;border-radius:7px;background:#fff0ef;color:#a33b35;font-size:9px}
+.admin-booking-document-state p{margin:0}
+.admin-booking-document-error{color:#a33b35}
+.admin-booking-document-success{color:#287049}
+@media(max-width:520px){.admin-booking-document-upload{grid-template-columns:1fr}.admin-booking-document-list li{grid-template-columns:1fr}.admin-booking-document-actions{justify-content:flex-start}}

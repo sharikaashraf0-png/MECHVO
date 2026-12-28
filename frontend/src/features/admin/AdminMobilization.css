@@ -1,0 +1,176 @@
+.admin-mobilization-page{max-width:1500px;margin:0 auto;color:#172536;font-family:'Hanken Grotesk',Arial,sans-serif}.admin-mobilization-breadcrumb{display:flex;align-items:center;gap:8px;margin:0 0 16px;color:#8993a1;font-size:10px}.admin-mobilization-breadcrumb strong{color:#344258}.admin-mobilization-live{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:6px 9px;border-radius:18px;background:#edf2fc;color:#596a83;font-size:8px}.admin-mobilization-live i{width:7px;height:7px;border-radius:50%;background:#ef932f}.admin-mobilization-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:17px}.mobilization-eyebrow{margin:0;color:#98520a;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.admin-mobilization-heading h1{margin:5px 0;color:#172536;font-size:clamp(26px,3vw,36px);line-height:1.1}.admin-mobilization-heading>div>p:last-child{margin:7px 0 0;color:#6a778a;font-size:12px}.admin-mobilization-heading>button{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;padding:10px 13px;border:0;border-radius:8px;background:#f18a1f;color:#fff;font:inherit;font-size:10px;font-weight:700;cursor:pointer}.admin-mobilization-heading>button:hover{background:#d9740c}.admin-mobilization-heading>button .material-symbols-outlined{font-size:16px}.admin-mobilization-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:13px}.admin-mobilization-metrics article{position:relative;display:grid;align-content:center;gap:5px;min-height:78px;padding:11px;border:1px solid #e5eaf1;border-radius:10px;background:#fff;box-shadow:0 2px 8px #17253608}.admin-mobilization-metrics article>span{max-width:calc(100% - 23px);color:#66748a;font-size:8px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}.admin-mobilization-metrics article>strong{color:#172536;font-size:23px;line-height:1}.admin-mobilization-metrics article>i{position:absolute;top:11px;right:10px;color:#9a570e;font-size:17px}.admin-mobilization-metrics article:nth-child(2)>i{color:#bd6c15}.admin-mobilization-metrics article:nth-child(3)>i{color:#4e6a98}.admin-mobilization-metrics article:nth-child(4)>i{color:#268250}.admin-mobilization-metrics article:nth-child(5)>i{color:#a65c10}.admin-mobilization-metrics article:nth-child(6)>i{color:#5c7184}.admin-mobilization-message{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 0 11px;padding:9px 11px;border-radius:8px;background:#eff8f1;color:#286443;font-size:10px}.admin-mobilization-message button{border:0;background:transparent;color:inherit;font-size:19px;cursor:pointer}
+.admin-mobilization-toolbar{display:grid;grid-template-columns:1fr minmax(240px,360px);gap:9px;align-items:center;margin-bottom:12px;padding:9px;border:1px solid #e5eaf1;border-radius:11px;background:#fff}.admin-mobilization-tabs{display:flex;gap:4px;overflow-x:auto}.admin-mobilization-tabs button{display:flex;flex:none;align-items:center;gap:5px;padding:8px;border:0;border-radius:7px;background:#edf2fc;color:#46566d;font:inherit;font-size:8px;cursor:pointer;white-space:nowrap}.admin-mobilization-tabs button.selected{background:#172536;color:#fff;font-weight:700}.admin-mobilization-tabs button span{opacity:.8;font-size:8px}.admin-mobilization-search{display:flex;align-items:center;gap:7px;padding:0 9px;border-radius:7px;background:#f0f4fc;color:#77859a}.admin-mobilization-search input{width:100%;min-width:0;height:36px;border:0;outline:0;background:transparent;color:#172536;font:inherit;font-size:9px}.admin-mobilization-list{overflow:hidden;border:1px solid #e5eaf1;border-radius:12px;background:#fff;box-shadow:0 2px 8px #17253608}.admin-mobilization-list>header{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:12px 13px;border-bottom:1px solid #e8edf3}.admin-mobilization-list>header h2{margin:0;color:#172536;font-size:16px}.admin-mobilization-list>header p{margin:4px 0 0;color:#8792a1;font-size:9px}.admin-mobilization-list>header>span{padding:6px 8px;border-radius:15px;background:#fff2e2;color:#97520c;font-size:8px;font-weight:700}.admin-mobilization-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:11px}.admin-mobilization-card{min-width:0;padding:12px;border:1px solid #e8edf3;border-radius:10px;background:white}.mobilization-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.mobilization-card-top>strong{color:#647187;font-size:8px}.mobilization-status{display:inline-flex;width:max-content;padding:5px 8px;border-radius:18px;background:#edf1f7;color:#53637a;font-size:8px;font-weight:800;white-space:nowrap}.mobilization-pending-dispatch{background:#fff0df;color:#97520c}.mobilization-dispatched{background:#eaf0ff;color:#465e8b}.mobilization-delivered{background:#eaf5ff;color:#356481}.mobilization-active-rental{background:#e9f7ef;color:#28794b}.mobilization-return-pending{background:#fff3df;color:#8c5a10}.mobilization-returned{background:#edf2f2;color:#536b68}.mobilization-card-machine{display:flex;align-items:center;gap:9px;margin:10px 0}.mobilization-card-machine img{width:54px;height:48px;flex:none;object-fit:cover;border-radius:7px;background:#eff2f6}.mobilization-card-machine h3{overflow:hidden;margin:0 0 4px;color:#24344a;font-size:11px;text-overflow:ellipsis;white-space:nowrap}.mobilization-card-machine p{margin:0;color:#8490a0;font-size:8px}.mobilization-card-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0;padding:9px;border-radius:8px;background:#f1f4fb}.mobilization-card-facts span{display:grid;gap:4px;min-width:0}.mobilization-card-facts small{color:#8390a2;font-size:7px;font-weight:700;text-transform:uppercase}.mobilization-card-facts strong{overflow-wrap:anywhere;color:#37465b;font-size:8px;line-height:1.4}.mobilization-card-charges{display:flex;align-items:center;justify-content:space-between;margin:8px 0;color:#7b8798;font-size:8px}.mobilization-card-charges strong{color:#26364b;font-size:10px}.admin-mobilization-card>button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:8px 9px;border:0;border-radius:7px;background:#eaf0ff;color:#405b8b;font:inherit;font-size:8px;font-weight:700;cursor:pointer}.mobilization-empty{padding:30px 15px;text-align:center;color:#7c899a}.mobilization-empty .material-symbols-outlined{font-size:28px}.mobilization-empty h3{margin:5px;color:#2c3a4e;font-size:15px}.mobilization-empty p{margin:0;font-size:10px}.admin-mobilization-disclaimer{margin:11px 0;color:#8994a2;font-size:9px;line-height:1.5}
+.admin-mobilization-assignment{margin:0 0 12px;padding:16px;border:1px solid #e5eaf1;border-radius:11px;background:white;box-shadow:0 6px 20px #17253610}.admin-mobilization-assignment>header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}.admin-mobilization-assignment h2{margin:4px 0;color:#172536;font-size:17px}.admin-mobilization-assignment>header p:last-child{margin:0;color:#7c8999;font-size:9px}.admin-mobilization-assignment>header>button{width:28px;height:28px;border:0;border-radius:7px;background:#f0f3f8;color:#526075;font-size:19px;cursor:pointer}.admin-mobilization-form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.admin-mobilization-form-grid>label{display:grid;align-content:start;gap:5px;color:#4b596d;font-size:8px;font-weight:700}.admin-mobilization-form-grid input,.admin-mobilization-form-grid select{width:100%;min-width:0;box-sizing:border-box;padding:9px;border:1px solid #dfe5ed;border-radius:7px;background:white;color:#172536;font:inherit;font-size:9px}.admin-mobilization-form-grid input:focus,.admin-mobilization-form-grid select:focus{outline:2px solid #f0ad67;outline-offset:1px}.mobilization-assignment-site{grid-column:span 2;display:grid;gap:4px;padding:9px;border-radius:7px;background:#f0f4fc}.mobilization-assignment-site span{color:#8792a1;font-size:7px;font-weight:800;text-transform:uppercase}.mobilization-assignment-site strong{color:#344258;font-size:9px}.mobilization-assignment-site small{color:#748196;font-size:8px}.admin-mobilization-assignment>footer{display:flex;justify-content:flex-end;gap:7px;margin-top:11px}.admin-mobilization-assignment>footer button{padding:8px 11px;border:1px solid #dfe5ed;border-radius:7px;background:white;color:#4e5b70;font:inherit;font-size:9px;font-weight:700;cursor:pointer}.admin-mobilization-assignment>footer button[type=submit]{border-color:#995000;background:#995000;color:white}.mobilization-form-error{color:#a23f3b;font-size:9px}.mobilization-no-assignment{display:flex;align-items:center;gap:8px;padding:12px;border-radius:8px;background:#fff5e8;color:#85500f}.mobilization-no-assignment p{margin:0;font-size:9px}
+.admin-mobilization-overlay{position:fixed;z-index:100;inset:0;display:flex;justify-content:flex-end;background:#14223878;backdrop-filter:blur(2px)}.admin-mobilization-drawer{width:min(760px,100%);height:100%;box-sizing:border-box;overflow-y:auto;padding:17px;background:#f2f5fa;box-shadow:-10px 0 35px #14223822}.admin-mobilization-drawer-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:11px}.admin-mobilization-drawer-heading h2{margin:4px 0 6px;color:#24354a;font-size:17px}.admin-mobilization-drawer-heading>button{width:29px;height:29px;border:0;border-radius:7px;background:white;color:#526075;font-size:19px;cursor:pointer}.mobilization-detail-equipment{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #e5eaf1;border-radius:9px;background:white}.mobilization-detail-equipment img{width:58px;height:51px;object-fit:cover;border-radius:7px;background:#edf1f5}.mobilization-detail-equipment>div{display:grid;gap:4px}.mobilization-detail-equipment strong{color:#24344a;font-size:11px}.mobilization-detail-equipment small{color:#8290a1;font-size:8px}.mobilization-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 11px;margin:9px 0;padding:0 10px;border:1px solid #e5eaf1;border-radius:9px;background:white}.mobilization-detail-grid>div{padding:8px 0;border-bottom:1px solid #eef1f5}.mobilization-detail-grid dt{color:#8792a1;font-size:7px;font-weight:800;text-transform:uppercase}.mobilization-detail-grid dd{margin:4px 0 0;color:#344258;font-size:9px}.mobilization-crew-form,.mobilization-check-section,.mobilization-return-form{margin-top:10px;padding:12px;border:1px solid #e5eaf1;border-radius:9px;background:white}.mobilization-crew-form h3,.mobilization-check-section h3,.mobilization-return-form h3,.mobilization-history h3{margin:0 0 9px;color:#26364b;font-size:12px}.mobilization-crew-form>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mobilization-crew-form label,.mobilization-return-fields label{display:grid;gap:5px;color:#546277;font-size:8px;font-weight:700}.mobilization-crew-form input,.mobilization-return-fields input,.mobilization-return-fields textarea{width:100%;min-width:0;box-sizing:border-box;padding:8px;border:1px solid #dfe5ed;border-radius:6px;background:white;color:#25354a;font:inherit;font-size:9px}.mobilization-crew-form>button,.mobilization-save-return{margin-top:8px;padding:7px 9px;border:0;border-radius:6px;background:#eaf0ff;color:#405b8b;font:inherit;font-size:8px;font-weight:700;cursor:pointer}.mobilization-check-section>label,.mobilization-return-checks>label{display:flex;align-items:center;gap:7px;padding:6px 0;color:#516075;font-size:8px}.mobilization-check-section input[type=checkbox],.mobilization-return-checks input[type=checkbox]{accent-color:#a65b0b}.mobilization-photo-upload{margin-top:9px;padding:9px;border-radius:7px;background:#f5f7fb}.mobilization-photo-upload>label{display:grid;gap:5px;color:#546277;font-size:8px;font-weight:700}.mobilization-photo-upload input{font-size:8px}.mobilization-photo-upload>p{margin:5px 0;color:#a23e39;font-size:8px}.mobilization-photo-previews{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.mobilization-photo-previews figure{width:86px;margin:0;padding:4px;border:1px solid #e5eaf1;border-radius:6px;background:white}.mobilization-photo-previews img{width:78px;height:57px;object-fit:cover;border-radius:4px}.mobilization-photo-previews figcaption{overflow:hidden;color:#7a8798;font-size:7px;text-overflow:ellipsis;white-space:nowrap}.mobilization-return-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mobilization-return-fields .return-form-wide{grid-column:1/-1}.mobilization-return-fields textarea{resize:vertical}.mobilization-return-checks{display:grid;gap:0;margin-top:10px;padding:9px;border-radius:7px;background:#f2f5fa}.mobilization-return-checks>strong{color:#4c5b70;font-size:8px}.mobilization-save-return{background:#172536;color:white}.mobilization-progress-button,.mobilization-complete-return{width:100%;margin-top:10px;padding:9px;border:0;border-radius:7px;background:#995000;color:white;font:inherit;font-size:9px;font-weight:700;cursor:pointer}.mobilization-progress-button:disabled,.mobilization-complete-return:disabled{opacity:.5;cursor:not-allowed}.mobilization-complete-return{background:#27794c}.mobilization-check-warning{margin:5px 0;color:#9b5b13;font-size:8px}.mobilization-history{margin-top:11px;padding:12px;border:1px solid #e5eaf1;border-radius:9px;background:white}.mobilization-history ol{display:grid;gap:9px;margin:9px 0 0;padding:0;list-style:none}.mobilization-history li{display:flex;gap:8px}.mobilization-history li>i{width:8px;height:8px;flex:none;margin-top:3px;border-radius:50%;background:#ee992f}.mobilization-history li>div{display:grid;gap:3px}.mobilization-history strong{color:#3b4a5f;font-size:8px}.mobilization-history time{color:#8792a1;font-size:7px}.mobilization-sample-note{margin:10px 0;color:#8a95a3;font-size:8px;line-height:1.5}
+@media(max-width:1150px){.admin-mobilization-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-mobilization-toolbar{grid-template-columns:1fr}.admin-mobilization-search{grid-row:1}}
+@media(max-width:760px){.admin-mobilization-heading{align-items:flex-start;flex-direction:column}.admin-mobilization-heading>button{width:100%}.admin-mobilization-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.admin-mobilization-metrics article{min-height:67px;padding:8px}.admin-mobilization-metrics article>span{font-size:7px}.admin-mobilization-metrics article>strong{font-size:19px}.admin-mobilization-metrics article>i{top:8px;right:7px;font-size:14px}.admin-mobilization-toolbar{padding:7px}.admin-mobilization-tabs button{padding:7px 6px;font-size:7px}.admin-mobilization-list>header{align-items:flex-start;flex-direction:column}.admin-mobilization-grid{grid-template-columns:1fr;padding:8px}.admin-mobilization-card{padding:10px}.admin-mobilization-assignment{padding:12px}.admin-mobilization-form-grid{grid-template-columns:1fr 1fr}.mobilization-assignment-site{grid-column:1/-1}.admin-mobilization-drawer{padding:11px}.mobilization-detail-grid{gap:0 8px}.mobilization-return-fields{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.admin-mobilization-breadcrumb{flex-wrap:wrap}.admin-mobilization-live{margin-left:auto}.admin-mobilization-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-mobilization-tabs{gap:3px}.admin-mobilization-tabs button{padding:6px 5px}.admin-mobilization-form-grid{grid-template-columns:1fr}.mobilization-assignment-site{grid-column:auto}.mobilization-detail-grid{grid-template-columns:1fr}.mobilization-return-fields{grid-template-columns:1fr}.mobilization-return-fields .return-form-wide{grid-column:auto}.mobilization-crew-form>div{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden!important}}
+
+.admin-mobilization-metrics{grid-template-columns:repeat(7,minmax(0,1fr))}
+.admin-mobilization-error,.mobilization-action-error{margin:0 0 10px;padding:10px;border:1px solid #f0caca;border-radius:8px;background:#fff2f2;color:#a23f3b;font-size:10px}
+.mobilization-loading{padding:16px;color:#68768b;font-size:11px}
+.mobilization-empty button{margin-top:10px;padding:8px 11px;border:0;border-radius:7px;background:#995000;color:#fff;font:inherit;font-size:10px;font-weight:700;cursor:pointer}
+.mobilization-booking-select{grid-column:1/-1}
+.admin-mobilization-form-grid .mobilization-assignment-site{grid-column:span 2;min-width:0}
+.mobilization-assignment-site strong{overflow-wrap:anywhere}
+.mobilization-assignment-site small{line-height:1.5}
+.mobilization-plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mobilization-plan-grid label,.mobilization-status-action label,.inspection-result,.inspection-observations{display:grid;gap:5px;color:#546277;font-size:8px;font-weight:700}
+.mobilization-plan-grid input,.mobilization-plan-grid textarea,.mobilization-status-action input,.mobilization-status-action textarea,.mobilization-check-section select,.mobilization-check-section textarea,.mobilization-checklist-row input,.mobilization-checklist-row select{width:100%;min-width:0;box-sizing:border-box;padding:8px;border:1px solid #dfe5ed;border-radius:6px;background:#fff;color:#25354a;font:inherit;font-size:9px}
+.mobilization-plan-grid textarea,.mobilization-status-action textarea,.mobilization-check-section textarea{resize:vertical}
+.mobilization-plan-grid .plan-wide{grid-column:1/-1}
+.mobilization-check-section .inspection-result{margin-bottom:8px}
+.mobilization-checklist-row{display:grid;grid-template-columns:minmax(0,1fr) 135px;align-items:center;gap:7px;padding:7px 0;border-top:1px solid #eef1f5}
+.mobilization-checklist-row strong{color:#516075;font-size:8px}
+.mobilization-checklist-row input{grid-column:1/-1}
+.inspection-observations{margin-top:9px}
+.inspection-charge-fields{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+.inspection-charge-fields small{grid-column:1/-1;color:#8792a1;font-size:8px}
+.mobilization-save-return:disabled,.mobilization-progress-button:disabled,.mobilization-status-action button:disabled,.admin-mobilization-assignment footer button:disabled{opacity:.5;cursor:not-allowed}
+.mobilization-status-action,.mobilization-status-panel{display:grid;gap:9px;margin-top:10px;padding:12px;border:1px solid #e5eaf1;border-radius:9px;background:#fff}
+.mobilization-status-action>button{padding:9px;border:0;border-radius:7px;background:#995000;color:#fff;font:inherit;font-size:9px;font-weight:700;cursor:pointer}
+.mobilization-status-action>button:disabled{opacity:.5;cursor:not-allowed}
+.mobilization-status-panel h3{margin:0;color:#26364b;font-size:12px}
+.mobilization-status-panel .mobilization-status-action{margin:0;padding:0;border:0}
+.mobilization-check-warning{margin:0;padding:8px;border-radius:7px;background:#fff5e8;color:#85500f;font-size:8px;line-height:1.5}
+.mobilization-confirm-issues{display:flex;align-items:flex-start;gap:8px;margin-top:9px;padding:10px;border:1px solid #f0d7b5;border-radius:7px;background:#fff8ef;color:#704910;font-size:9px;line-height:1.5}
+.mobilization-confirm-issues input{margin-top:2px;accent-color:#995000}
+.mobilization-history li>div{min-width:0}
+.mobilization-history li p{margin:4px 0;color:#536176;font-size:8px;line-height:1.5}
+.mobilization-history li small{display:block;margin-top:4px;color:#778497;font-size:7px;line-height:1.5}
+.mobilization-pending_dispatch,.mobilization-return-scheduled{background:#fff0df;color:#97520c}
+.mobilization-collected{background:#eaf0ff;color:#465e8b}
+.mobilization-cancelled{background:#ffebeb;color:#a83232}
+
+@media(max-width:1150px){.admin-mobilization-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.admin-mobilization-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.mobilization-plan-grid{grid-template-columns:1fr 1fr}.admin-mobilization-form-grid .mobilization-assignment-site{grid-column:1/-1}}
+@media(max-width:430px){.admin-mobilization-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.mobilization-plan-grid{grid-template-columns:1fr}.mobilization-plan-grid .plan-wide{grid-column:auto}.mobilization-checklist-row{grid-template-columns:minmax(0,1fr) 110px}}
+.admin-mobilization-table-wrap{overflow-x:auto}.admin-mobilization-table{width:100%;min-width:1000px;border-collapse:collapse;text-align:left}.admin-mobilization-table th{padding:10px 9px;background:#f0f4fc;color:#65738a;font-size:8px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}.admin-mobilization-table td{padding:9px;border-bottom:1px solid #edf0f4;color:#536176;font-size:9px;vertical-align:middle}.admin-mobilization-table tbody tr:last-child td{border-bottom:0}.admin-mobilization-table td>strong{color:#172536}.admin-mobilization-table td>small{display:block;margin-top:3px;color:#8994a2;font-size:8px}.mobilization-table-equipment{display:flex;align-items:center;gap:8px;min-width:170px}.mobilization-table-equipment img{width:44px;height:40px;flex:none;object-fit:cover;border-radius:6px;background:#eff2f6}.mobilization-table-equipment>span{display:grid;gap:3px;min-width:0}.mobilization-table-equipment strong{overflow:hidden;color:#24344a;font-size:9px;text-overflow:ellipsis;white-space:nowrap}.mobilization-table-equipment small{color:#8490a0;font-size:8px}.admin-mobilization-table td:nth-child(3),.admin-mobilization-table td:nth-child(4){max-width:180px;overflow-wrap:anywhere}.mobilization-view-record{padding:6px 8px;border:0;border-radius:6px;background:#eaf0ff;color:#405b8b;font:inherit;font-size:8px;font-weight:700;white-space:nowrap;cursor:pointer}.admin-mobilization-mobile-list{display:none}
+@media(max-width:760px){.admin-mobilization-table-wrap{display:none}.admin-mobilization-mobile-list{display:grid;grid-template-columns:1fr;gap:8px;padding:8px}.admin-mobilization-mobile-list .admin-mobilization-card{padding:10px}.admin-mobilization-mobile-list .mobilization-card-machine{margin:8px 0}.admin-mobilization-mobile-list .mobilization-card-facts{margin:7px 0;padding:8px}.admin-mobilization-mobile-list .admin-mobilization-card>button{padding:8px}}
+
+
+/* MECHVO MOBILIZATION DETAIL PAGE */
+
+.admin-mobilization-record-page {
+  min-width: 0;
+  width: 100%;
+}
+
+.admin-mobilization-record-page .admin-mobilization-overlay {
+  position: static;
+  display: block;
+  inset: auto;
+  z-index: auto;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.admin-mobilization-record-page .admin-mobilization-drawer {
+  width: 100%;
+  height: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  overflow: visible;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #f8fafc;
+  box-shadow: none;
+}
+
+.admin-mobilization-record-page
+.admin-mobilization-drawer-heading h2 {
+  font-size: 26px;
+}
+
+.admin-mobilization-record-page
+.mobilization-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 38px;
+  height: auto;
+  padding: 9px 14px;
+  border: 1px solid #dce3eb;
+  border-radius: 8px;
+  color: #334155;
+  background: white;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-mobilization-record-page
+.mobilization-detail-equipment img {
+  width: 100px;
+  height: 80px;
+}
+
+.admin-mobilization-record-page
+.mobilization-detail-equipment strong {
+  font-size: 18px;
+}
+
+.admin-mobilization-record-page
+.mobilization-detail-grid dt {
+  font-size: 11px;
+}
+
+.admin-mobilization-record-page
+.mobilization-detail-grid dd {
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .admin-mobilization-record-page
+  .admin-mobilization-drawer {
+    padding: 14px;
+  }
+
+  .admin-mobilization-record-page
+  .admin-mobilization-drawer-heading {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* MECHVO SIMPLE MOBILIZATION */
+
+.mobilization-step-details {
+  margin: 12px 0;
+  border: 1px solid #dce3eb;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 12px;
+}
+
+.mobilization-step-details > summary {
+  padding: 8px;
+  color: #24354a;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mobilization-step-details[open] > summary {
+  margin-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-mobilization-record-page button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.admin-mobilization-record-page
+.mobilization-checklist-row {
+  padding: 12px;
+}
+
+.admin-mobilization-record-page
+.mobilization-checklist-row strong {
+  font-size: 13px;
+}

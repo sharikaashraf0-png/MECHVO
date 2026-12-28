@@ -1,0 +1,932 @@
+﻿
+========== ..\frontend\src\api\adminMaintenance.js ==========
+
+import { authenticatedRequest } from './auth.js'
+
+const maintenanceBasePath = '/admin/maintenance'
+
+function queryString(filters = {}) {
+  const search = new URLSearchParams()
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') {
+      search.set(key, String(value))
+    }
+  })
+  const serialized = search.toString()
+  return serialized ? `?${serialized}` : ''
+}
+
+function sendJson(path, method, body) {
+  return authenticatedRequest(path, {
+    method,
+    body: JSON.stringify(body),
+  })
+}
+
+export function listAdminMaintenance(filters = {}) {
+  return authenticatedRequest(`${maintenanceBasePath}${queryString(filters)}`)
+}
+
+export function getAdminMaintenance(recordId) {
+  return authenticatedRequest(
+    `${maintenanceBasePath}/${encodeURIComponent(recordId)}`,
+  )
+}
+
+export function createAdminMaintenance(details) {
+  return sendJson(maintenanceBasePath, 'POST', details)
+}
+
+export function updateAdminMaintenance(recordId, details) {
+  return sendJson(
+    `${maintenanceBasePath}/${encodeURIComponent(recordId)}`,
+    'PUT',
+    details,
+  )
+}
+
+export function updateAdminMaintenanceStatus(recordId, status) {
+  return sendJson(
+    `${maintenanceBasePath}/${encodeURIComponent(recordId)}/status`,
+    'PATCH',
+    { status },
+  )
+}
+
+export function listAdminBreakdownReports(filters = {}) {
+  return authenticatedRequest(
+    `${maintenanceBasePath}/breakdown-reports${queryString(filters)}`,
+  )
+}
+
+export function getAdminBreakdownReport(reportId) {
+  return authenticatedRequest(
+    `${maintenanceBasePath}/breakdown-reports/${encodeURIComponent(reportId)}`,
+  )
+}
+
+export function createAdminBreakdownReport(details) {
+  return sendJson(
+    `${maintenanceBasePath}/breakdown-reports`,
+    'POST',
+    details,
+  )
+}
+
+export function updateAdminBreakdownReport(reportId, details) {
+  return sendJson(
+    `${maintenanceBasePath}/breakdown-reports/${encodeURIComponent(reportId)}`,
+    'PATCH',
+    details,
+  )
+}
+
+
+========== ..\frontend\src\api\auth.js ==========
+
+const API_BASE_URL = import.meta.env?.VITE_API_BASE_URL || '/api'
+const ACCESS_TOKEN_KEY = 'mechvo.auth.accessToken'
+
+function getErrorMessage(payload, fallback) {
+  if (typeof payload?.detail === 'string') return payload.detail
+  if (Array.isArray(payload?.detail)) {
+    return payload.detail
+      .map((item) => {
+        if (!item?.msg) return ''
+        const field = item.loc?.at(-1)
+        return field && field !== 'body' ? `${String(field).replaceAll('_', ' ')}: ${item.msg}` : item.msg
+      })
+      .filter(Boolean)
+      .join(' ')
+  }
+  return fallback
+}
+
+function parseJsonResponse(responseText) {
+  try {
+    return JSON.parse(responseText || '{}')
+  } catch {
+    return {}
+  }
+}
+
+async function request(path, options = {}) {
+  let response
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      ...options,
+      headers: { 'Content-Type': 'application/json', ...options.headers },
+    })
+  } catch {
+    throw new Error('Cannot reach the MECHVO server. Make sure FastAPI is running.')
+  }
+
+  const payload = await response.json().catch(() => ({}))
+  if (!response.ok) {
+    if (response.status === 401 && /^Bearer\s+\S+/i.test(options.headers?.Authorization || '')) {
+      clearAuthSession()
+      throw new Error('Your sign-in session has expired. Please sign in again.')
+    }
+    throw new Error(getErrorMessage(payload, 'The request could not be completed.'))
+  }
+  return payload
+}
+
+// Equipment endpoints require the access token returned by login.
+export function getAccessToken() {
+  try {
+    return window.sessionStorage.getItem(ACCESS_TOKEN_KEY)
+  } catch {
+    return null
+  }
+}
+
+export function authenticatedRequest(path, options = {}) {
+  const accessToken = getAccessToken()
+  if (!accessToken) {
+    throw new Error('Please sign in again to continue.')
+  }
+  return request(path, {
+    ...options,
+    headers: { ...options.headers, Authorization: `Bearer ${accessToken}` },
+  })
+}
+
+export async function authenticatedFetch(path, options = {}) {
+  const accessToken = getAccessToken()
+  if (!accessToken) {
+    throw new Error('Please sign in again to continue.')
+  }
+
+  let response
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      ...options,
+      headers: { ...options.headers, Authorization: `Bearer ${accessToken}` },
+    })
+  } catch {
+    throw new Error('Cannot reach the MECHVO server. Make sure FastAPI is running.')
+  }
+
+  if (!response.ok) {
+    const payload = await response.json().catch(() => ({}))
+    if (response.status === 401) {
+      clearAuthSession()
+      throw new Error('Your sign-in session has expired. Please sign in again.')
+    }
+    throw new Error(getErrorMessage(payload, 'The request could not be completed.'))
+  }
+  return response
+}
+
+export function uploadAuthenticated(path, formData, onProgress) {
+  const accessToken = getAccessToken()
+  if (!accessToken) {
+    return Promise.reject(new Error('Please sign in again to continue.'))
+  }
+
+  return new Promise((resolve, reject) => {
+    const request = new XMLHttpRequest()
+    request.open('POST', `${API_BASE_URL}${path}`)
+    request.setRequestHeader('Authorization', `Bearer ${accessToken}`)
+    request.upload.addEventListener('progress', (event) => {
+      if (event.lengthComputable && onProgress) {
+        onProgress(Math.round((event.loaded / event.total) * 100))
+      }
+    })
+    request.addEventListener('error', () => {
+      reject(new Error('Cannot reach the MECHVO server. Make sure FastAPI is running.'))
+    })
+    request.addEventListener('load', () => {
+      const payload = parseJsonResponse(request.responseText)
+      if (request.status < 200 || request.status >= 300) {
+        if (request.status === 401) {
+          clearAuthSession()
+          reject(new Error('Your sign-in session has expired. Please sign in again.'))
+          return
+        }
+        reject(new Error(getErrorMessage(payload, 'The upload could not be completed.')))
+        return
+      }
+      resolve(payload)
+    })
+    request.send(formData)
+  })
+}
+
+export function registerAccount(details) {
+  return request('/auth/register', { method: 'POST', body: JSON.stringify(details) })
+}
+
+export function loginWithEmail(email, password) {
+  return request('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) })
+}
+
+export function requestPasswordReset(email) {
+  return request('/auth/password-reset/request', {
+    method: 'POST',
+    body: JSON.stringify({ email }),
+  })
+}
+
+export function confirmPasswordReset(token, password, confirmPassword) {
+  return request('/auth/password-reset/confirm', {
+    method: 'POST',
+    body: JSON.stringify({ token, password, confirm_password: confirmPassword }),
+  })
+}
+
+export function fetchCurrentUser(accessToken) {
+  return request('/auth/me', {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${accessToken}` },
+  })
+}
+
+export function fetchCustomerProfile() {
+  return authenticatedRequest('/auth/profile')
+}
+
+export function updateCustomerProfile(profile) {
+  return authenticatedRequest('/auth/profile', {
+    method: 'PUT',
+    body: JSON.stringify(profile),
+  })
+}
+
+export function saveAccessToken(accessToken) {
+  try {
+    window.sessionStorage.setItem(ACCESS_TOKEN_KEY, accessToken)
+  } catch {
+    throw new Error('This browser could not save your sign-in session. Check its storage settings and try again.')
+  }
+}
+
+export function clearAuthSession() {
+  try {
+    window.sessionStorage.removeItem(ACCESS_TOKEN_KEY)
+  } catch {
+    // Continue to login even if browser storage is unavailable.
+  }
+}
+
+
+========== ..\frontend\src\features\admin\AdminMaintenance.jsx ==========
+
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { listEquipment } from '../../api/equipment.js'
+import {
+  createAdminBreakdownReport,
+  createAdminMaintenance,
+  getAdminMaintenance,
+  listAdminBreakdownReports,
+  listAdminMaintenance,
+  updateAdminBreakdownReport,
+  updateAdminMaintenance,
+  updateAdminMaintenanceStatus,
+} from '../../api/adminMaintenance.js'
+import {
+  breakdownTransitions,
+  calculateMaintenanceSummary,
+  filterMaintenanceRecords,
+  formatBreakdownStatus,
+  formatMaintenanceDate,
+  formatMaintenanceStatus,
+  getMaintenanceTransitions,
+  localDate,
+  maintenanceStatuses,
+  maintenanceTypes,
+  normalizeStatus,
+  toBreakdownView,
+  toMaintenancePayload,
+  toMaintenanceView,
+} from './adminMaintenanceData.js'
+import './AdminMaintenance.css'
+import './AdminMaintenanceIntegration.css'
+
+const money = (value) => `$${Number(value || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+const statusClass = (status) => `maintenance-status maintenance-${String(status).toLowerCase().replaceAll(' ', '-')}`
+
+function MaintenanceForm({ equipment, record, onClose, onSave }) {
+  const [values, setValues] = useState({
+    equipmentId: String(record?.equipmentId || equipment[0]?.id || ''),
+    type: record?.type || maintenanceTypes[0],
+    serviceDate: record?.serviceDate || localDate(),
+    nextServiceDate: record?.nextServiceDate || '',
+    operatingHours: record?.operatingHours ?? '',
+    cost: String(record?.cost ?? ''),
+    servicePersonnel: record?.servicePersonnel || '',
+    description: record?.description || '',
+  })
+  const [message, setMessage] = useState('')
+  const [saving, setSaving] = useState(false)
+
+  function update(key) {
+    return (event) => {
+      setValues((current) => ({ ...current, [key]: event.target.value }))
+      setMessage('')
+    }
+  }
+
+  async function submit(event) {
+    event.preventDefault()
+    if (values.nextServiceDate && values.nextServiceDate < values.serviceDate) {
+      setMessage('Next service date must be on or after the service date.')
+      return
+    }
+    setSaving(true)
+    setMessage('')
+    try {
+      await onSave(toMaintenancePayload(values))
+    } catch (error) {
+      setMessage(error.message || 'The maintenance record could not be saved.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <div className="maintenance-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
+      <form className="maintenance-dialog" onSubmit={submit} role="dialog" aria-modal="true" aria-labelledby="maintenance-form-title">
+        <header>
+          <div>
+            <span className="maintenance-eyebrow">DATABASE SERVICE RECORD</span>
+            <h2 id="maintenance-form-title">{record ? 'Edit maintenance' : 'Schedule maintenance'}</h2>
+            <p>Changes are saved to the MECHVO maintenance service.</p>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close form">Ã—</button>
+        </header>
+        <div className="maintenance-form-grid">
+          <label>Equipment *
+            <select value={values.equipmentId} onChange={update('equipmentId')} required>
+              {equipment.map((item) => <option key={item.id} value={item.id}>{item.name} Â· #{item.id}</option>)}
+            </select>
+          </label>
+          <label>Service type *
+            <select value={values.type} onChange={update('type')} required>
+              {maintenanceTypes.map((type) => <option key={type}>{type}</option>)}
+            </select>
+          </label>
+          <label>Service date *
+            <input type="date" value={values.serviceDate} onChange={update('serviceDate')} required />
+          </label>
+          <label>Next service date
+            <input type="date" min={values.serviceDate} value={values.nextServiceDate} onChange={update('nextServiceDate')} />
+          </label>
+          <label>Operating hours
+            <input type="number" min="0" step="0.1" value={values.operatingHours} onChange={update('operatingHours')} />
+          </label>
+          <label>Actual cost ($) *
+            <input type="number" min="0" step="0.01" value={values.cost} onChange={update('cost')} required />
+          </label>
+          <label className="maintenance-wide">Assigned service personnel
+            <input maxLength="150" value={values.servicePersonnel} onChange={update('servicePersonnel')} />
+          </label>
+          <label className="maintenance-wide">Service description *
+            <textarea rows="3" maxLength="5000" value={values.description} onChange={update('description')} required />
+          </label>
+        </div>
+        {message && <p className="maintenance-error" role="alert">{message}</p>}
+        <footer>
+          <button type="button" className="maintenance-secondary" onClick={onClose} disabled={saving}>Cancel</button>
+          <button className="maintenance-primary" type="submit" disabled={saving}>{saving ? 'Savingâ€¦' : 'Save maintenance record'}</button>
+        </footer>
+      </form>
+    </div>
+  )
+}
+
+function BreakdownReportForm({ equipment, report, pendingStatus, onClose, onSave }) {
+  const [values, setValues] = useState({
+    equipmentId: String(report?.equipmentId || equipment[0]?.id || ''),
+    description: report?.description || '',
+    reportedAt: report?.reportedAt || localDate(),
+    servicePersonnel: report?.servicePersonnel || '',
+  })
+  const [message, setMessage] = useState(
+    pendingStatus === 'assigned'
+      ? 'Add assigned service personnel before moving this report to Assigned.'
+      : '',
+  )
+  const [saving, setSaving] = useState(false)
+  const requiresPersonnel = pendingStatus === 'assigned' || (
+    report && ['assigned', 'in_progress'].includes(normalizeStatus(report.status))
+  )
+
+  function update(key) {
+    return (event) => {
+      setValues((current) => ({ ...current, [key]: event.target.value }))
+      setMessage('')
+    }
+  }
+
+  async function submit(event) {
+    event.preventDefault()
+    const personnel = values.servicePersonnel.trim()
+    if (pendingStatus === 'assigned' && !personnel) {
+      setMessage('Add assigned service personnel before moving this report to Assigned.')
+      return
+    }
+    if (report && ['assigned', 'in_progress'].includes(normalizeStatus(report.status)) && !personnel) {
+      setMessage('Assigned service personnel cannot be cleared while a breakdown report is assigned or in progress.')
+      return
+    }
+    setSaving(true)
+    setMessage('')
+    const details = {
+      incident_description: values.description.trim(),
+      reported_at: values.reportedAt,
+      assigned_service_personnel: personnel || null,
+    }
+    if (!report) details.equipment_id = Number(values.equipmentId)
+    if (pendingStatus) details.status = pendingStatus
+    try {
+      await onSave(details)
+    } catch (error) {
+      setMessage(error.message || 'The breakdown report could not be saved.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <div className="maintenance-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
+      <form className="maintenance-dialog" onSubmit={submit} role="dialog" aria-modal="true" aria-labelledby="breakdown-form-title">
+        <header>
+          <div>
+            <span className="maintenance-eyebrow">EQUIPMENT INCIDENT</span>
+            <h2 id="breakdown-form-title">{report ? 'Edit breakdown report' : 'Report equipment breakdown'}</h2>
+            <p>Incident details are recorded against the selected equipment.</p>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close form">Ã—</button>
+        </header>
+        <div className="maintenance-form-grid">
+          <label>Equipment *
+            <select value={values.equipmentId} onChange={update('equipmentId')} required disabled={Boolean(report)}>
+              {equipment.map((item) => <option key={item.id} value={item.id}>{item.name} Â· #{item.id}</option>)}
+            </select>
+          </label>
+          <label>Incident date *
+            <input type="date" value={values.reportedAt} onChange={update('reportedAt')} required />
+          </label>
+          <label className="maintenance-wide">Incident description *
+            <textarea rows="3" maxLength="5000" value={values.description} onChange={update('description')} required />
+          </label>
+          <label className="maintenance-wide">{requiresPersonnel ? 'Assigned service personnel *' : 'Assigned service personnel'}
+            <input maxLength="150" value={values.servicePersonnel} onChange={update('servicePersonnel')} required={Boolean(requiresPersonnel)} />
+          </label>
+        </div>
+        {message && <p className="maintenance-error" role="alert">{message}</p>}
+        <footer>
+          <button type="button" className="maintenance-secondary" onClick={onClose} disabled={saving}>Cancel</button>
+          <button className="maintenance-primary" type="submit" disabled={saving}>{saving ? 'Savingâ€¦' : 'Save breakdown report'}</button>
+        </footer>
+      </form>
+    </div>
+  )
+}
+
+function MaintenanceStatusSelect({ record, displayStatus, updatingId, onChange }) {
+  const currentStatus = normalizeStatus(record.status)
+  const transitions = getMaintenanceTransitions(currentStatus)
+  return (
+    <select
+      aria-label={`Update ${record.equipment} maintenance status`}
+      value={currentStatus}
+      disabled={transitions.length === 0 || updatingId === record.id}
+      onChange={(event) => onChange(record, event.target.value)}
+    >
+      <option value={currentStatus}>{displayStatus}</option>
+      {transitions.map((status) => (
+        <option key={status} value={status}>{formatMaintenanceStatus(status, '')}</option>
+      ))}
+    </select>
+  )
+}
+
+function MaintenanceDetails({ state, onClose }) {
+  return (
+    <div className="maintenance-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
+      <section className="maintenance-dialog maintenance-detail" role="dialog" aria-modal="true" aria-labelledby="maintenance-detail-title">
+        <header>
+          <div>
+            <span className="maintenance-eyebrow">MAINTENANCE RECORD</span>
+            <h2 id="maintenance-detail-title">{state.record?.equipment || (state.loading ? 'Loading details' : 'Details unavailable')}</h2>
+            {state.record && <p>Equipment #{state.record.equipmentId} Â· Record #{state.record.id}</p>}
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close details">Ã—</button>
+        </header>
+        {state.loading ? (
+          <p className="maintenance-empty" role="status">Loading maintenance detailsâ€¦</p>
+        ) : state.error ? (
+          <p className="maintenance-error" role="alert">{state.error}</p>
+        ) : state.record && (
+          <>
+            <dl>
+              <div><dt>Service date</dt><dd>{formatMaintenanceDate(state.record.serviceDate)}</dd></div>
+              <div><dt>Next service</dt><dd>{formatMaintenanceDate(state.record.nextServiceDate)}</dd></div>
+              <div><dt>Type / status</dt><dd>{state.record.type} Â· {formatMaintenanceStatus(state.record.status, state.record.serviceDate)}</dd></div>
+              <div><dt>Operating hours</dt><dd>{state.record.operatingHours === '' || state.record.operatingHours == null ? 'Not recorded' : `${Number(state.record.operatingHours).toLocaleString()} hours`}</dd></div>
+              <div><dt>Actual cost</dt><dd>{money(state.record.cost)}</dd></div>
+              <div><dt>Service personnel</dt><dd>{state.record.servicePersonnel || 'Not assigned'}</dd></div>
+              <div className="maintenance-detail-wide"><dt>Service description</dt><dd>{state.record.description}</dd></div>
+            </dl>
+            <footer><button type="button" className="maintenance-primary" onClick={onClose}>Close</button></footer>
+          </>
+        )}
+      </section>
+    </div>
+  )
+}
+
+function BreakdownReportDetails({ report, onClose }) {
+  return (
+    <div className="maintenance-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
+      <section className="maintenance-dialog maintenance-detail" role="dialog" aria-modal="true" aria-labelledby="breakdown-detail-title">
+        <header>
+          <div>
+            <span className="maintenance-eyebrow">BREAKDOWN REPORT Â· #{report.id}</span>
+            <h2 id="breakdown-detail-title">{report.equipment}</h2>
+            <p>Equipment #{report.equipmentId} Â· {formatMaintenanceDate(report.reportedAt)}</p>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close report">Ã—</button>
+        </header>
+        <dl>
+          <div><dt>Status</dt><dd>{formatBreakdownStatus(report.status)}</dd></div>
+          <div><dt>Assigned service personnel</dt><dd>{report.servicePersonnel || 'Not assigned'}</dd></div>
+          <div className="maintenance-detail-wide"><dt>Incident</dt><dd>{report.description}</dd></div>
+        </dl>
+        <footer><button type="button" className="maintenance-primary" onClick={onClose}>Close</button></footer>
+      </section>
+    </div>
+  )
+}
+
+export default function AdminMaintenance() {
+  const [equipment, setEquipment] = useState([])
+  const [records, setRecords] = useState([])
+  const [reports, setReports] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
+  const [actionError, setActionError] = useState('')
+  const [notice, setNotice] = useState('')
+  const [search, setSearch] = useState('')
+  const [filter, setFilter] = useState('all')
+  const [equipmentFilter, setEquipmentFilter] = useState('all')
+  const [dateFrom, setDateFrom] = useState('')
+  const [dateTo, setDateTo] = useState('')
+  const [form, setForm] = useState(null)
+  const [detail, setDetail] = useState(null)
+  const [selectedReport, setSelectedReport] = useState(null)
+  const [updatingId, setUpdatingId] = useState(null)
+  const [updatingReportId, setUpdatingReportId] = useState(null)
+
+  const loadData = useCallback(async () => {
+    setLoading(true)
+    setLoadError('')
+    try {
+      const [equipmentRecords, maintenanceRecords, breakdownRecords] = await Promise.all([
+        listEquipment(),
+        listAdminMaintenance(),
+        listAdminBreakdownReports(),
+      ])
+      setEquipment(equipmentRecords.map((item) => ({ id: item.id, name: item.name })))
+      setRecords(maintenanceRecords.map(toMaintenanceView))
+      setReports(breakdownRecords.map(toBreakdownView))
+    } catch (error) {
+      setEquipment([])
+      setRecords([])
+      setReports([])
+      setLoadError(error.message || 'Maintenance data could not be loaded.')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    Promise.resolve().then(loadData)
+  }, [loadData])
+
+  const filtered = useMemo(() => filterMaintenanceRecords(records, {
+    search,
+    status: filter,
+    equipmentId: equipmentFilter === 'all' ? '' : equipmentFilter,
+    dateFrom,
+    dateTo,
+  }), [records, search, filter, equipmentFilter, dateFrom, dateTo])
+  const summary = useMemo(() => calculateMaintenanceSummary(equipment, records), [equipment, records])
+  const operatingHoursRecords = records.filter((record) => record.operatingHours !== '' && record.operatingHours != null).length
+  const predictionReadinessMessage = `Available verified inputs: ${records.length} maintenance record${records.length === 1 ? '' : 's'}, ${operatingHoursRecords} recorded operating-hour value${operatingHoursRecords === 1 ? '' : 's'}, and ${reports.length} breakdown report${reports.length === 1 ? '' : 's'}. No trained or validated prediction service is connected, so no risk scores or recommendations are generated.`
+
+  async function saveMaintenance(details) {
+    const saved = form.record
+      ? await updateAdminMaintenance(form.record.id, details)
+      : await createAdminMaintenance(details)
+    setForm(null)
+    setNotice(form.record ? 'Maintenance record updated.' : 'Maintenance scheduled.')
+    setActionError('')
+    await loadData()
+    return saved
+  }
+
+  async function changeMaintenanceStatus(record, nextStatus) {
+    if (!getMaintenanceTransitions(record.status).includes(nextStatus)) return
+    setUpdatingId(record.id)
+    setActionError('')
+    setNotice('')
+    try {
+      await updateAdminMaintenanceStatus(record.id, nextStatus)
+      setNotice(`Maintenance status updated to ${formatMaintenanceStatus(nextStatus, record.serviceDate)}.`)
+      await loadData()
+    } catch (error) {
+      setActionError(error.message || 'Maintenance status could not be updated.')
+    } finally {
+      setUpdatingId(null)
+    }
+  }
+
+  async function openMaintenanceDetails(record) {
+    setDetail({ loading: true, error: '', record: null })
+    try {
+      const current = await getAdminMaintenance(record.id)
+      setDetail({ loading: false, error: '', record: toMaintenanceView(current) })
+    } catch (error) {
+      setDetail({ loading: false, error: error.message || 'Maintenance details could not be loaded.', record: null })
+    }
+  }
+
+  async function saveBreakdown(details) {
+    const editingReport = form?.report || selectedReport
+    if (editingReport) {
+      await updateAdminBreakdownReport(editingReport.id, details)
+    } else {
+      await createAdminBreakdownReport(details)
+    }
+    setForm(null)
+    setSelectedReport(null)
+    setNotice(editingReport ? 'Breakdown report updated.' : 'Breakdown report recorded.')
+    setActionError('')
+    await loadData()
+  }
+
+  async function changeBreakdownStatus(report, nextStatus) {
+    setUpdatingReportId(report.id)
+    setActionError('')
+    setNotice('')
+    const changes = { status: nextStatus }
+    if (nextStatus === 'assigned' && !report.servicePersonnel) {
+      setSelectedReport(report)
+      setForm({ type: 'breakdown', report, pendingStatus: 'assigned' })
+      setUpdatingReportId(null)
+      setActionError('Add assigned service personnel before moving this report to Assigned.')
+      return
+    }
+    try {
+      await updateAdminBreakdownReport(report.id, changes)
+      setNotice(`Breakdown report status updated to ${formatBreakdownStatus(nextStatus)}.`)
+      await loadData()
+    } catch (error) {
+      setActionError(error.message || 'Breakdown report status could not be updated.')
+    } finally {
+      setUpdatingReportId(null)
+    }
+  }
+
+  const canCreate = !loading && !loadError && equipment.length > 0
+
+  return (
+    <main className="admin-maintenance-page">
+      <div className="maintenance-heading">
+        <div>
+          <p className="maintenance-eyebrow">FLEET OPERATIONS / ASSET HEALTH</p>
+          <h1>Maintenance Management</h1>
+          <p>Schedule preventive service, track completed work, and review equipment breakdown reports.</p>
+        </div>
+        <div className="maintenance-heading-actions">
+          <button className="maintenance-secondary" type="button" onClick={() => { setSelectedReport(null); setForm({ type: 'breakdown' }) }} disabled={!canCreate}>âš  Report breakdown</button>
+          <button className="maintenance-primary" type="button" onClick={() => setForm({ type: 'schedule' })} disabled={!canCreate}>ï¼‹ Schedule maintenance</button>
+        </div>
+      </div>
+
+      {loading && <p className="maintenance-notice" role="status">Loading equipment, maintenance records, and breakdown reportsâ€¦</p>}
+      {loadError && (
+        <div className="maintenance-error" role="alert">
+          <p>Maintenance data could not be loaded: {loadError}</p>
+          <button className="maintenance-secondary" type="button" onClick={loadData}>Retry</button>
+        </div>
+      )}
+      {actionError && <p className="maintenance-error" role="alert">{actionError}</p>}
+      {notice && <p className="maintenance-notice" role="status">{notice}</p>}
+      {!loading && !loadError && equipment.length === 0 && (
+        <p className="maintenance-empty" role="status">No equipment records are available. Add equipment before scheduling service or reporting a breakdown.</p>
+      )}
+
+      <section className="maintenance-summary" aria-label="Database-backed maintenance statistics">
+        <article><span>Total equipment</span><strong>{loading || loadError ? 'â€”' : summary.totalEquipment}</strong><small>Live equipment records</small></article>
+        <article><span>Under maintenance</span><strong>{loading || loadError ? 'â€”' : summary.underMaintenance}</strong><small>Equipment with active service</small></article>
+        <article><span>Upcoming service</span><strong>{loading || loadError ? 'â€”' : summary.upcoming}</strong><small>Scheduled in the next 7 days</small></article>
+        <article><span>Overdue service</span><strong>{loading || loadError ? 'â€”' : summary.overdue}</strong><small>Scheduled service before today</small></article>
+      </section>
+
+      <section className="maintenance-ai" aria-labelledby="maintenance-ai-title">
+        <div className="maintenance-ai-header">
+          <div>
+            <span className="maintenance-ai-label">PREDICTIVE MAINTENANCE Â· DATA READINESS</span>
+            <h2 id="maintenance-ai-title">AI Predictive Maintenance</h2>
+            <p>Predictions are unavailable until a validated model and adequate verified data are available.</p>
+          </div>
+          <span className="maintenance-demo-pill">NO PREDICTIONS</span>
+        </div>
+        <div className="maintenance-prediction-result">
+          <span>VERIFIED DATA AVAILABLE</span>
+          <p>{loading || loadError ? 'Data availability will be shown after the maintenance records load.' : predictionReadinessMessage}</p>
+        </div>
+        <p className="maintenance-model-note">The database contains service dates, types, descriptions, costs, equipment associations, and breakdown outcomes. Operating-hour values are optional and only exist where recorded. No sensor telemetry, trained Scikit-learn model, or validated prediction endpoint is connected; no risk level, service window, or recommendation is fabricated.</p>
+      </section>
+
+      <section className="maintenance-breakdown-section">
+        <header>
+          <div><h2>Equipment Breakdown Reports</h2><p>Live incident reports linked to equipment records.</p></div>
+          <button className="maintenance-dark-button" type="button" onClick={() => { setSelectedReport(null); setForm({ type: 'breakdown' }) }} disabled={!canCreate}>ï¼‹ Log breakdown</button>
+        </header>
+        {!loading && !loadError && reports.length === 0 && <p className="maintenance-empty">No breakdown reports have been recorded.</p>}
+        <div className="maintenance-breakdown-grid">
+          {reports.map((report) => {
+            const transitions = breakdownTransitions[report.status] || []
+            return (
+              <article key={report.id}>
+                <div><strong>{report.equipment}</strong><span className={statusClass(formatBreakdownStatus(report.status))}>{formatBreakdownStatus(report.status)}</span></div>
+                <small>#{report.equipmentId} Â· {formatMaintenanceDate(report.reportedAt)}</small>
+                <p>{report.description}</p>
+                <footer>
+                  <span>Assigned: {report.servicePersonnel || 'Unassigned'}</span>
+                  <button type="button" onClick={() => setDetail({ report })}>View report</button>
+                  <button type="button" onClick={() => { setSelectedReport(report); setForm({ type: 'breakdown', report }) }}>Edit</button>
+                  <select
+                    aria-label={`Update breakdown report ${report.id} status`}
+                    value={report.status}
+                    disabled={updatingReportId === report.id || transitions.length === 0}
+                    onChange={(event) => changeBreakdownStatus(report, event.target.value)}
+                  >
+                    <option value={report.status}>{formatBreakdownStatus(report.status)}</option>
+                    {transitions.map((status) => <option key={status} value={status}>{formatBreakdownStatus(status)}</option>)}
+                  </select>
+                </footer>
+              </article>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="maintenance-records">
+        <header>
+          <div><span className="maintenance-eyebrow">SERVICE LOGS</span><h2>Maintenance records</h2></div>
+          <label className="maintenance-search">âŒ•<input aria-label="Search equipment or service details" placeholder="Search equipment or service" value={search} onChange={(event) => setSearch(event.target.value)} /></label>
+        </header>
+        <div className="maintenance-tabs">
+          <button type="button" className={filter === 'all' ? 'active' : ''} onClick={() => setFilter('all')}>All ({records.length})</button>
+          {maintenanceStatuses.map((status) => (
+            <button type="button" key={status} className={filter === status ? 'active' : ''} onClick={() => setFilter(status)}>
+              {formatMaintenanceStatus(status, '')} ({records.filter((item) => formatMaintenanceStatus(item.status, item.serviceDate) === formatMaintenanceStatus(status, '')).length})
+            </button>
+          ))}
+        </div>
+        <div className="maintenance-date-filters">
+          <label>Equipment
+            <select value={equipmentFilter} onChange={(event) => setEquipmentFilter(event.target.value)}>
+              <option value="all">All equipment</option>
+              {equipment.map((item) => <option key={item.id} value={item.id}>{item.name} Â· #{item.id}</option>)}
+            </select>
+          </label>
+          <label>Service date from<input type="date" value={dateFrom} onChange={(event) => setDateFrom(event.target.value)} /></label>
+          <label>Service date to<input type="date" value={dateTo} min={dateFrom || undefined} onChange={(event) => setDateTo(event.target.value)} /></label>
+          {(dateFrom || dateTo) && <button type="button" className="maintenance-secondary" onClick={() => { setDateFrom(''); setDateTo('') }}>Clear dates</button>}
+        </div>
+        {loading ? (
+          <p className="maintenance-empty" role="status">Loading maintenance recordsâ€¦</p>
+        ) : !loadError && filtered.length === 0 ? (
+          <p className="maintenance-empty">{records.length === 0 ? 'No maintenance records have been recorded.' : 'No records match this search, date range, or status filter.'}</p>
+        ) : !loadError && (
+          <>
+            <div className="maintenance-table-wrap">
+              <table>
+                <thead><tr><th>Equipment name &amp; ID</th><th>Service date</th><th>Service details</th><th>Actual cost</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  {filtered.map((record) => {
+                    const displayStatus = formatMaintenanceStatus(record.status, record.serviceDate)
+                    return (
+                      <tr key={record.id}>
+                        <td><strong>{record.equipment}</strong><small>#{record.equipmentId}</small></td>
+                        <td>{formatMaintenanceDate(record.serviceDate)}<small>Next: {formatMaintenanceDate(record.nextServiceDate)}</small></td>
+                        <td>{record.description}<small>{record.type} Â· {record.operatingHours === '' || record.operatingHours == null ? 'Hours not recorded' : `${Number(record.operatingHours).toLocaleString()} operating hours`}</small></td>
+                        <td>{money(record.cost)}</td>
+                        <td><span className={statusClass(displayStatus)}>{displayStatus}</span></td>
+                        <td><div className="maintenance-row-actions">
+                          <button type="button" onClick={() => openMaintenanceDetails(record)}>View</button>
+                          <button type="button" onClick={() => setForm({ type: 'edit', record })}>Edit</button>
+                          <MaintenanceStatusSelect
+                            record={record}
+                            displayStatus={displayStatus}
+                            updatingId={updatingId}
+                            onChange={changeMaintenanceStatus}
+                          />
+                        </div></td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <div className="maintenance-mobile-list">
+              {filtered.map((record) => {
+                const displayStatus = formatMaintenanceStatus(record.status, record.serviceDate)
+                return (
+                  <article key={record.id}>
+                    <header><div><strong>{record.equipment}</strong><small>#{record.equipmentId} Â· {record.type}</small></div><span className={statusClass(displayStatus)}>{displayStatus}</span></header>
+                    <p>{record.description}</p>
+                    <dl>
+                      <div><dt>Service</dt><dd>{formatMaintenanceDate(record.serviceDate)}</dd></div>
+                      <div><dt>Next service</dt><dd>{formatMaintenanceDate(record.nextServiceDate)}</dd></div>
+                      <div><dt>Operating hours</dt><dd>{record.operatingHours === '' || record.operatingHours == null ? 'Not recorded' : Number(record.operatingHours).toLocaleString()}</dd></div>
+                      <div><dt>Actual cost</dt><dd>{money(record.cost)}</dd></div>
+                    </dl>
+                    <footer>
+                      <button type="button" onClick={() => openMaintenanceDetails(record)}>View</button>
+                      <button type="button" onClick={() => setForm({ type: 'edit', record })}>Edit</button>
+                      <MaintenanceStatusSelect
+                        record={record}
+                        displayStatus={displayStatus}
+                        updatingId={updatingId}
+                        onChange={changeMaintenanceStatus}
+                      />
+                    </footer>
+                  </article>
+                )
+              })}
+            </div>
+          </>
+        )}
+      </section>
+
+      {form?.type === 'breakdown' && (
+        <BreakdownReportForm
+          equipment={equipment}
+          report={form.report}
+          pendingStatus={form.pendingStatus}
+          onClose={() => { setForm(null); setSelectedReport(null) }}
+          onSave={saveBreakdown}
+        />
+      )}
+      {(form?.type === 'schedule' || form?.type === 'edit') && (
+        <MaintenanceForm
+          equipment={equipment}
+          record={form.record}
+          onClose={() => setForm(null)}
+          onSave={saveMaintenance}
+        />
+      )}
+      {detail?.report && <BreakdownReportDetails report={detail.report} onClose={() => setDetail(null)} />}
+      {detail && !detail.report && <MaintenanceDetails state={detail} onClose={() => setDetail(null)} />}
+    </main>
+  )
+}
+
+
+========== ..\frontend\src\features\admin\AdminMaintenance.css ==========
+
+.admin-maintenance-page{max-width:1500px;margin:0 auto;padding:4px 0 28px;color:#202b38}.maintenance-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:4px 0 18px}.maintenance-eyebrow{margin:0;color:#aa620d;font-size:10px;font-weight:850;letter-spacing:.12em}.maintenance-heading h1{margin:5px 0;color:#172536;font-size:27px}.maintenance-heading>div:first-child>p:last-child{margin:0;color:#778496;font-size:12px}.maintenance-heading-actions{display:flex;gap:8px}.maintenance-primary,.maintenance-secondary,.maintenance-dark-button{border:0;border-radius:8px;padding:10px 13px;font:inherit;font-size:11px;font-weight:750;cursor:pointer}.maintenance-primary{background:#ef8e21;color:white}.maintenance-secondary{border:1px solid #e1e6ec;background:#fff;color:#364459}.maintenance-dark-button{background:#172536;color:white}.maintenance-demo-banner{padding:10px 13px;border:1px solid #f0dfc8;border-radius:8px;background:#fff8ed;color:#775627;font-size:10px}.maintenance-demo-banner b{margin-right:8px;color:#9c5c0c;letter-spacing:.06em}.maintenance-notice{padding:9px 12px;border-radius:7px;background:#edf8f0;color:#286843;font-size:11px}.maintenance-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:14px 0}.maintenance-summary article{display:grid;gap:6px;min-height:90px;padding:14px;border:1px solid #e7ebf0;border-radius:10px;background:#fff;box-shadow:0 3px 10px #26374a08}.maintenance-summary article span{color:#7d8795;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.04em}.maintenance-summary article strong{color:#172536;font-size:26px}.maintenance-summary article small{color:#949daa;font-size:9px}.maintenance-ai{margin:14px 0;padding:16px;border:1px solid #e4e8f0;border-radius:11px;background:linear-gradient(125deg,#f8faff,#fff 60%,#fff8ee)}.maintenance-ai-header{display:flex;justify-content:space-between;gap:10px}.maintenance-ai-label{display:inline-flex;padding:5px 8px;border-radius:20px;background:#fff0da;color:#95520a;font-size:8px;font-weight:850;letter-spacing:.07em}.maintenance-ai h2{margin:8px 0 4px;color:#172536;font-size:17px}.maintenance-ai-header p{margin:0;color:#818c9a;font-size:10px}.maintenance-demo-pill{height:max-content;padding:5px 8px;border-radius:6px;background:#fff0da;color:#93550f;font-size:8px;font-weight:850}.maintenance-prediction-controls{display:grid;grid-template-columns:minmax(190px,1fr) 2fr;align-items:end;gap:12px;margin-top:13px}.maintenance-prediction-controls>label{display:grid;gap:5px;color:#576577;font-size:9px;font-weight:750}.maintenance-prediction-controls select{padding:9px;border:1px solid #dfe5ed;border-radius:7px;background:white;color:#354257;font:inherit;font-size:10px}.prediction-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.prediction-stats article{display:grid;gap:5px;padding:9px;border:1px solid #e8ebf1;border-radius:8px;background:#fff}.prediction-stats article span{color:#8792a0;font-size:8px}.prediction-stats article strong{color:#344256;font-size:11px}.prediction-stats .risk-high{color:#bd4a3c}.prediction-stats .risk-medium{color:#ad7419}.prediction-stats .risk-low{color:#328051}.maintenance-prediction-result{margin-top:10px;padding:11px;border-radius:8px;background:#eef3ff}.maintenance-prediction-result>span{color:#586a90;font-size:8px;font-weight:850;letter-spacing:.06em}.maintenance-prediction-result p{margin:5px 0;color:#35445c;font-size:11px}.maintenance-prediction-result small,.maintenance-model-note{color:#7f8b9a;font-size:9px;line-height:1.5}.maintenance-model-note{margin:9px 0 0}.maintenance-breakdown-section{margin:17px 0}.maintenance-breakdown-section>header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.maintenance-breakdown-section h2{margin:0;color:#172536;font-size:16px}.maintenance-breakdown-section>header p{margin:4px 0 0;color:#8a95a2;font-size:9px}.maintenance-breakdown-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.maintenance-breakdown-grid article{padding:12px;border:1px solid #e7ebf0;border-radius:9px;background:white}.maintenance-breakdown-grid article>div{display:flex;align-items:center;justify-content:space-between;gap:8px}.maintenance-breakdown-grid strong{color:#354257;font-size:10px}.maintenance-breakdown-grid article>small{display:block;margin-top:5px;color:#8c96a3;font-size:8px}.maintenance-breakdown-grid article>p{margin:9px 0;padding:9px;border-radius:7px;background:#f1f4fb;color:#536176;font-size:10px;line-height:1.5}.maintenance-breakdown-grid footer{display:flex;justify-content:space-between;align-items:center;gap:7px;color:#788596;font-size:8px}.maintenance-breakdown-grid footer button,.maintenance-row-actions button,.maintenance-mobile-list footer button{border:0;border-radius:6px;padding:6px 8px;background:#edf2ff;color:#4b6083;font:inherit;font-size:8px;font-weight:750;cursor:pointer}.maintenance-records{overflow:hidden;border:1px solid #e6eaf0;border-radius:10px;background:#fff}.maintenance-records>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px}.maintenance-records>header h2{margin:4px 0 0;font-size:16px}.maintenance-search{display:flex;align-items:center;gap:7px;width:min(300px,100%);padding:8px 10px;border:1px solid #e2e6eb;border-radius:7px;color:#9aa3ad}.maintenance-search input{width:100%;border:0;outline:0;font:inherit;font-size:10px}.maintenance-tabs{display:flex;gap:5px;flex-wrap:wrap;padding:9px 14px;border-top:1px solid #eff1f4;border-bottom:1px solid #eff1f4;background:#fafbfd}.maintenance-tabs button{border:1px solid transparent;border-radius:6px;padding:7px 9px;background:transparent;color:#687588;font:inherit;font-size:9px;cursor:pointer}.maintenance-tabs button.active{border-color:#e4eafa;background:white;color:#324968;font-weight:800}.maintenance-table-wrap{overflow-x:auto}.maintenance-table-wrap table{width:100%;border-collapse:collapse;text-align:left}.maintenance-table-wrap th{padding:10px;background:#f1f4fb;color:#768297;font-size:8px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}.maintenance-table-wrap td{padding:11px 10px;border-top:1px solid #eff1f4;color:#445164;font-size:9px;vertical-align:middle}.maintenance-table-wrap td strong,.maintenance-table-wrap td small{display:block}.maintenance-table-wrap td strong{font-size:10px;color:#344256}.maintenance-table-wrap td small{margin-top:4px;color:#8c96a3;font-size:8px}.maintenance-status{display:inline-flex;padding:5px 7px;border-radius:18px;font-size:8px;font-weight:800;white-space:nowrap}.maintenance-scheduled{background:#eaf0ff;color:#46628e}.maintenance-in-progress{background:#ffeadb;color:#a95e1b}.maintenance-completed{background:#e8f5ed;color:#378050}.maintenance-overdue{background:#ffeded;color:#b64d45}.maintenance-row-actions{display:flex;align-items:center;gap:4px}.maintenance-row-actions select,.maintenance-mobile-list footer select{max-width:110px;padding:5px;border:1px solid #e1e6ec;border-radius:5px;background:white;color:#536174;font-size:8px}.maintenance-empty{padding:20px;text-align:center;color:#818c99;font-size:11px}.maintenance-mobile-list{display:none}.maintenance-footnote{margin:9px 2px;color:#919ba7;font-size:9px}.maintenance-overlay{position:fixed;z-index:110;inset:0;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:22px;background:#1522358a;backdrop-filter:blur(2px)}.maintenance-dialog{width:min(760px,100%);box-sizing:border-box;margin:auto;padding:16px;border-radius:12px;background:#fff;box-shadow:0 16px 55px #101e3440}.maintenance-dialog>header{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}.maintenance-dialog h2{margin:5px 0;color:#172536;font-size:18px}.maintenance-dialog header p{margin:0;color:#8993a0;font-size:9px}.maintenance-dialog>header>button{width:30px;height:30px;border:0;border-radius:7px;background:#f1f3f5;color:#5d6876;font-size:19px;cursor:pointer}.maintenance-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.maintenance-form-grid label{display:grid;align-content:start;gap:5px;color:#586678;font-size:9px;font-weight:750}.maintenance-form-grid input,.maintenance-form-grid select,.maintenance-form-grid textarea{box-sizing:border-box;width:100%;min-width:0;padding:9px;border:1px solid #dfe4e9;border-radius:7px;background:#fff;color:#344256;font:inherit;font-size:10px}.maintenance-form-grid textarea{resize:vertical}.maintenance-form-grid small{color:#8792a0;font-size:8px;font-weight:400}.maintenance-wide{grid-column:1/-1}.maintenance-dialog footer{display:flex;justify-content:flex-end;gap:7px;margin-top:12px}.maintenance-error{color:#b44136;font-size:10px}.maintenance-previews{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.maintenance-previews figure{width:100px;margin:0;padding:5px;border:1px solid #e6eaf0;border-radius:7px;background:#fafbfd}.maintenance-previews img{width:90px;height:65px;object-fit:cover;border-radius:5px}.maintenance-previews figcaption{overflow:hidden;margin-top:4px;color:#778292;font-size:8px;text-overflow:ellipsis;white-space:nowrap}.maintenance-previews a{display:grid;place-items:center;height:65px;color:#47638b;font-size:9px}.maintenance-detail{width:min(620px,100%)}.maintenance-detail header p{margin-top:5px}.maintenance-detail dl{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:0;padding:0}.maintenance-detail dl>div{padding:9px 0;border-bottom:1px solid #edf0f3}.maintenance-detail dt{color:#8792a0;font-size:8px;font-weight:800;text-transform:uppercase}.maintenance-detail dd{margin:4px 0 0;color:#39475a;font-size:10px}.maintenance-detail-wide{grid-column:1/-1}.maintenance-history{margin-top:12px;padding:11px;border:1px solid #e8ebef;border-radius:8px}.maintenance-history h3{margin:0;color:#39475a;font-size:11px}.maintenance-history ol{display:grid;gap:8px;padding:0;list-style:none}.maintenance-history li{display:flex;justify-content:space-between;gap:10px;color:#536176;font-size:9px}.maintenance-history time{color:#8c96a3}.maintenance-detail footer>.maintenance-primary{min-width:85px}
+@media(max-width:1050px){.maintenance-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.maintenance-prediction-controls{grid-template-columns:1fr}.maintenance-table-wrap td{padding:9px 7px}.maintenance-row-actions{flex-wrap:wrap}}
+@media(max-width:700px){.maintenance-heading{align-items:stretch;flex-direction:column}.maintenance-heading h1{font-size:23px}.maintenance-heading-actions{display:grid;grid-template-columns:1fr 1fr}.maintenance-heading-actions button{padding:9px 6px;font-size:9px}.maintenance-summary{gap:7px}.maintenance-summary article{min-height:72px;padding:10px}.maintenance-summary article strong{font-size:21px}.maintenance-summary article span{font-size:8px}.maintenance-ai{padding:12px}.maintenance-ai-header h2{font-size:15px}.prediction-stats{gap:5px}.prediction-stats article{padding:7px}.prediction-stats article strong{font-size:9px}.maintenance-breakdown-grid{grid-template-columns:1fr}.maintenance-breakdown-section>header{align-items:flex-start}.maintenance-breakdown-section>header .maintenance-dark-button{font-size:8px}.maintenance-records>header{align-items:stretch;flex-direction:column;padding:11px}.maintenance-search{box-sizing:border-box;width:100%}.maintenance-table-wrap{display:none}.maintenance-mobile-list{display:grid;gap:8px;padding:9px}.maintenance-mobile-list article{padding:10px;border:1px solid #e8ebef;border-radius:8px}.maintenance-mobile-list article>header{display:flex;justify-content:space-between;gap:7px}.maintenance-mobile-list article>header div{display:grid;gap:3px}.maintenance-mobile-list article>header strong{font-size:10px}.maintenance-mobile-list article>header small{color:#8b95a2;font-size:8px}.maintenance-mobile-list article>p{color:#657286;font-size:9px;line-height:1.4}.maintenance-mobile-list dl{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.maintenance-mobile-list dt{color:#939daa;font-size:7px;text-transform:uppercase}.maintenance-mobile-list dd{margin:3px 0;color:#465467;font-size:9px}.maintenance-mobile-list footer{display:flex;gap:5px}.maintenance-mobile-list footer select{flex:1;max-width:none}.maintenance-form-grid{grid-template-columns:1fr 1fr}.maintenance-overlay{padding:10px}.maintenance-dialog{padding:12px}.maintenance-detail dl{gap:0 8px}}
+@media(max-width:420px){.maintenance-heading-actions{grid-template-columns:1fr}.maintenance-summary{grid-template-columns:1fr 1fr}.maintenance-form-grid{grid-template-columns:1fr}.maintenance-wide{grid-column:auto}.maintenance-detail dl{grid-template-columns:1fr}.maintenance-detail-wide{grid-column:auto}.maintenance-tabs{display:grid;grid-template-columns:1fr 1fr}}
+
+
+========== ..\frontend\package.json ==========
+
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.13.0",
+    "vite": "^8.3.6"
+  }
+}
+

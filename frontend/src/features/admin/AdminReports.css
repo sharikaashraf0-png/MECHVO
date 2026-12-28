@@ -1,0 +1,299 @@
+.admin-reports-page{max-width:1500px;margin:0 auto;padding:4px 0 28px;color:#202b38}.reports-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 15px}.reports-eyebrow{margin:0;color:#a9630f;font-size:9px;font-weight:850;letter-spacing:.12em}.reports-heading h1{margin:6px 0;color:#172536;font-size:27px}.reports-heading>div:first-child>p:last-child{margin:0;color:#778496;font-size:11px}.reports-heading-actions{display:flex;gap:7px}.reports-primary,.reports-secondary{border:0;border-radius:7px;padding:9px 12px;font:inherit;font-size:9px;font-weight:800;cursor:pointer}.reports-primary{background:#172536;color:white}.reports-secondary{background:#ef8e21;color:white}.reports-sample-banner{padding:9px 12px;border:1px solid #efdfc9;border-radius:7px;background:#fff8ee;color:#74542a;font-size:9px}.reports-sample-banner b{margin-right:7px;color:#995c10;font-size:8px;letter-spacing:.06em}.reports-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:11px 0}.reports-period-tabs{display:flex;gap:5px;flex-wrap:wrap}.reports-period-tabs button{border:1px solid transparent;border-radius:6px;padding:7px 9px;background:#f1f4fb;color:#637187;font:inherit;font-size:9px;cursor:pointer}.reports-period-tabs button.active{border-color:#e0e7f1;background:#fff;color:#253a58;font-weight:800}.reports-filter-bar>span{color:#8691a0;font-size:8px}.reports-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:12px 0}.reports-metrics article{display:grid;gap:6px;min-height:75px;padding:12px;border:1px solid #e7ebf0;border-radius:9px;background:white;box-shadow:0 3px 9px #26374a08}.reports-metrics article span{color:#7a8593;font-size:8px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.reports-metrics article strong{color:#172536;font-size:19px}.reports-metrics article:last-child strong{font-size:16px}.reports-metrics article small{color:#939daa;font-size:8px}.reports-chart-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:10px;margin:10px 0}.reports-panel{padding:13px;border:1px solid #e6eaf0;border-radius:10px;background:white;box-shadow:0 3px 10px #26374a06}.reports-panel>header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.reports-panel h2{margin:0;color:#1b2a3d;font-size:13px}.reports-panel header p{margin:4px 0 0;color:#8993a0;font-size:8px}.reports-chart-tag{padding:4px 6px;border-radius:5px;background:#fff3e2;color:#985b10;font-size:7px;font-weight:850;letter-spacing:.05em;white-space:nowrap}.report-bars{display:flex;align-items:flex-end;justify-content:space-around;gap:8px;height:150px;margin-top:10px;padding:10px 4px 0;border-bottom:1px solid #e4e9ef;background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#eef1f5 36px)}.report-bar-column{display:grid;justify-items:center;align-content:end;gap:5px;flex:1;height:100%;min-width:0}.report-bar-value{color:#7a8695;font-size:7px;white-space:nowrap}.report-bar-track{display:flex;align-items:flex-end;justify-content:center;width:min(34px,76%);height:100%}.report-bar-track i{display:block;width:100%;min-height:6px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#f7a643,#ed8c20)}.report-bars-navy .report-bar-track i{background:linear-gradient(180deg,#7087b2,#273a59)}.report-bar-column small{color:#778394;font-size:8px}.reports-equipment-panel{margin:10px 0}.equipment-performance-list{display:grid;gap:7px;margin-top:10px}.equipment-performance-list article{display:grid;grid-template-columns:25px minmax(0,1fr) minmax(95px,auto);align-items:center;gap:9px;padding:7px 8px;border-radius:7px;background:#f4f6fb}.equipment-rank{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#fff0dc;color:#a55e0d;font-size:9px;font-weight:850}.equipment-performance-name{min-width:0}.equipment-performance-name strong,.equipment-performance-name small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.equipment-performance-name strong{color:#39475a;font-size:9px}.equipment-performance-name small{margin-top:3px;color:#8792a0;font-size:7px}.equipment-utilization-track,.financial-progress{height:5px;overflow:hidden;margin-top:5px;border-radius:8px;background:#dfe6f4}.equipment-utilization-track i,.financial-progress i{display:block;height:100%;border-radius:8px;background:#ed9128}.equipment-performance-stats{display:grid;justify-items:end;gap:4px}.equipment-performance-stats span{color:#60718a;font-size:8px}.equipment-performance-stats b{color:#24364e;font-size:9px}.reports-insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.customer-activity-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.customer-activity-stats>div{display:grid;gap:4px;padding:10px;border-radius:7px;background:#f1f4fb}.customer-activity-stats strong{color:#1c2c41;font-size:18px}.customer-activity-stats span,.financial-summary span{color:#798596;font-size:8px}.financial-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.financial-summary>div{display:grid;gap:5px;padding:9px;border:1px solid #edf0f4;border-radius:7px}.financial-summary strong{color:#30425b;font-size:12px}.financial-progress{height:7px;margin:10px 0}.financial-progress i{background:#3e8b60}.reports-insight-note{margin:7px 0 0;color:#909aa6;font-size:7px;line-height:1.5}.reports-expense-panel{margin:10px 0}.income-expense-bars{display:grid;gap:11px;margin:14px 0 8px}.income-expense-bars>div{display:grid;grid-template-columns:145px minmax(70px,1fr) 78px;align-items:center;gap:9px}.income-expense-bars span{color:#657286;font-size:8px}.income-expense-bars strong{text-align:right;color:#3b4a5f;font-size:9px}.income-track,.expense-track,.profit-track{height:10px;overflow:hidden;border-radius:8px;background:#eef1f6}.income-track i,.expense-track i,.profit-track i{display:block;height:100%;border-radius:8px;background:#ed9128}.expense-track i{background:#3b4c68}.profit-track i{background:#4a9566}.reports-prediction-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.reports-demo-pill{display:inline-block;margin-bottom:5px;padding:4px 6px;border-radius:5px;background:#fff0d8;color:#9c5b0d;font-size:7px;font-weight:850;letter-spacing:.04em}.forecast-tabs{display:flex;gap:5px;margin-top:9px}.forecast-tabs button{border:1px solid #e4e8ef;border-radius:5px;padding:5px 7px;background:white;color:#6d7889;font:inherit;font-size:8px;cursor:pointer}.forecast-tabs button.active{background:#192a40;color:white}.demand-prediction .report-bars{height:110px;margin-top:5px}.demand-category-list{display:grid;gap:5px;margin-top:9px}.demand-category-list>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px;border-radius:6px;background:#f3f5fa}.demand-category-list>div>span{display:grid;gap:3px}.demand-category-list strong{color:#3a485b;font-size:8px}.demand-category-list small{color:#8792a0;font-size:7px}.demand-category-list b{color:#304663;font-size:8px;white-space:nowrap}.demand-category-list em{margin-left:4px;color:#398054;font-style:normal}.forecast-explanation{margin:8px 0 0;color:#84909e;font-size:7px;line-height:1.5}.prediction-icon{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#fff0dc;color:#aa660e;font-size:16px}.profit-forecast-chart{display:flex;align-items:flex-end;justify-content:space-around;gap:9px;height:120px;margin-top:12px;padding:8px 5px 0;border-bottom:1px solid #e4e8ee;background:repeating-linear-gradient(to bottom,transparent 0,transparent 29px,#eff2f5 30px)}.profit-forecast-chart>div{display:grid;justify-items:center;align-content:end;gap:5px;height:100%;flex:1}.profit-forecast-chart span{color:#8792a0;font-size:7px}.profit-forecast-chart i{width:min(30px,70%);min-height:6px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#f7a542,#e98a1b)}.profit-forecast-chart small{color:#758192;font-size:8px}.profit-estimate-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}.profit-estimate-row>div{display:grid;gap:4px;padding:8px;border-radius:6px;background:#f1f4fa}.profit-estimate-row span{color:#788596;font-size:7px}.profit-estimate-row strong{color:#2b3d55;font-size:13px}.prediction-factors{padding:8px;border-radius:6px;background:#fff7ea}.prediction-factors strong{color:#85551c;font-size:8px}.prediction-factors p{margin:4px 0 0;color:#87765f;font-size:7px;line-height:1.5}.reports-table-panel{margin:10px 0}.reports-table-panel>header{align-items:center}.reports-search{display:flex;align-items:center;gap:6px;width:min(290px,100%);padding:7px 9px;border:1px solid #e2e6eb;border-radius:6px;color:#9aa3ad}.reports-search input{width:100%;border:0;outline:0;font:inherit;font-size:9px}.report-type-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}.report-type-tabs button{border:1px solid transparent;border-radius:5px;padding:6px 8px;background:#f4f6f9;color:#687588;font:inherit;font-size:8px;cursor:pointer}.report-type-tabs button.active{border-color:#e4e9ef;background:#fff;color:#304361;font-weight:800}.reports-table-wrap{overflow-x:auto}.reports-table-wrap table{width:100%;border-collapse:collapse;text-align:left}.reports-table-wrap th{padding:8px;background:#f1f4fb;color:#7b8695;font-size:7px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}.reports-table-wrap td{padding:9px 8px;border-top:1px solid #edf0f4;color:#536175;font-size:8px}.reports-table-wrap td strong,.reports-table-wrap td small{display:block}.reports-table-wrap td strong{color:#3b485a;font-size:8px}.reports-table-wrap td small{margin-top:3px;color:#8d97a3;font-size:7px}.report-format{padding:3px 5px;border-radius:4px;background:#edf4ee;color:#4b805b;font-size:7px;font-weight:800}.report-download{border:0;border-radius:5px;padding:6px 7px;background:#edf2ff;color:#49618b;font:inherit;font-size:7px;font-weight:750;cursor:pointer}.reports-empty{padding:18px;text-align:center;color:#8893a0;font-size:10px}.reports-footnote{margin:8px 1px;color:#919ba7;font-size:8px}
+@media(max-width:1050px){.reports-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.reports-chart-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.reports-heading{align-items:stretch;flex-direction:column}.reports-heading h1{font-size:23px}.reports-heading-actions button{flex:1}.reports-heading-actions{display:flex}.reports-filter-bar{align-items:flex-start;flex-direction:column}.reports-period-tabs{display:grid;width:100%;grid-template-columns:1fr 1fr}.reports-period-tabs button{padding:8px 4px}.reports-metrics{grid-template-columns:1fr 1fr;gap:7px}.reports-metrics article{min-height:68px;padding:9px}.reports-metrics article strong{font-size:17px}.reports-chart-grid,.reports-insight-grid,.reports-prediction-grid{grid-template-columns:1fr}.reports-panel{padding:11px}.report-bars{height:130px}.reports-equipment-panel{overflow:hidden}.equipment-performance-list article{grid-template-columns:22px minmax(0,1fr) auto;gap:6px;padding:7px 5px}.equipment-performance-stats b{font-size:8px}.customer-activity-stats strong{font-size:16px}.income-expense-bars>div{grid-template-columns:105px minmax(50px,1fr) 65px;gap:6px}.income-expense-bars span,.income-expense-bars strong{font-size:7px}.reports-table-panel>header{align-items:stretch;flex-direction:column}.reports-search{box-sizing:border-box;width:100%}.reports-table-wrap table{min-width:540px}}
+@media print{@page{margin:12mm}.admin-reports-page{max-width:none;padding:0}.reports-heading-actions,.reports-period-tabs,.report-type-tabs,.reports-search,.report-download{display:none!important}.reports-panel,.reports-metrics article{break-inside:avoid;box-shadow:none}.reports-prediction-grid,.reports-chart-grid,.reports-insight-grid{break-inside:avoid}.reports-table-wrap{overflow:visible}.reports-table-wrap table{min-width:0}body *{visibility:hidden!important}.admin-reports-page,.admin-reports-page *{visibility:visible!important}.admin-reports-page{position:absolute;inset:0}}
+
+/* Live database reporting refinements */
+
+.live-reports .reports-live-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 15px;
+  margin: 12px 0;
+  border: 1px solid #dce5e1;
+  border-radius: 8px;
+  background: #f4f8f6;
+  color: #425b50;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.live-reports .reports-live-banner b {
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+
+.live-reports button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.live-reports .reports-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.live-reports .reports-metrics article {
+  min-width: 0;
+  min-height: 105px;
+  padding: 14px;
+}
+
+.live-reports .reports-metrics article strong {
+  font-size: clamp(15px, 1.7vw, 23px);
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.live-reports .reports-metrics article span,
+.live-reports .reports-metrics article small {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.live-reports .reports-panel {
+  padding: 16px;
+}
+
+.live-reports .reports-panel h2 {
+  font-size: 16px;
+}
+
+.live-reports .reports-panel header p {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.live-reports .reports-insight-note,
+.live-reports .reports-methodology,
+.live-reports .reports-footnote {
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.live-reports .live-report-bars {
+  height: 200px;
+  overflow-x: auto;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.live-reports .report-bar-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 0 76px;
+  min-width: 76px;
+  gap: 6px;
+}
+
+.live-reports .report-bar-track {
+  flex: 1;
+  min-height: 0;
+  width: 34px;
+}
+
+.live-reports .report-bar-value,
+.live-reports .report-bar-column small {
+  font-size: 10px;
+}
+
+.live-reports .equipment-performance-name strong {
+  font-size: 12px;
+  white-space: normal;
+}
+
+.live-reports .equipment-performance-name small,
+.live-reports .equipment-performance-stats span {
+  font-size: 10px;
+  white-space: normal;
+  line-height: 1.5;
+}
+
+.live-reports .equipment-performance-stats b {
+  font-size: 12px;
+}
+
+.live-reports .equipment-performance-list article {
+  padding: 12px;
+}
+
+.live-reports .financial-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.live-reports .financial-summary strong {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.live-reports .financial-summary span,
+.live-reports .customer-activity-stats span {
+  font-size: 11px;
+}
+
+.live-reports .income-expense-bars > div {
+  grid-template-columns: 145px minmax(50px, 1fr) minmax(100px, auto);
+}
+
+.live-reports .income-expense-bars span,
+.live-reports .income-expense-bars strong {
+  font-size: 12px;
+}
+
+.live-reports .reports-difference {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  background: #f3f5f9;
+  border-radius: 7px;
+  color: #33445a;
+  font-size: 13px;
+}
+
+.live-reports .reports-table-wrap th,
+.live-reports .reports-table-wrap td,
+.live-reports .reports-table-wrap td strong,
+.live-reports .reports-table-wrap td small {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.live-reports .reports-table-wrap td {
+  padding: 12px 9px;
+}
+
+.live-reports .report-download,
+.live-reports .report-type-tabs button,
+.live-reports .reports-search input {
+  font-size: 11px;
+}
+
+.live-reports .report-download {
+  padding: 8px 10px;
+}
+
+.live-reports .reports-status-label {
+  text-transform: capitalize;
+}
+
+.live-reports .reports-state {
+  padding: 30px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.live-reports .reports-methodology {
+  margin: 12px 0;
+  color: #536175;
+}
+
+.live-reports .reports-methodology li {
+  margin-bottom: 4px;
+}
+
+@media(max-width: 700px) {
+  .live-reports .reports-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .live-reports .reports-panel {
+    padding: 12px;
+  }
+
+  .live-reports .financial-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .live-reports .income-expense-bars > div {
+    grid-template-columns: 1fr auto;
+  }
+
+  .live-reports .income-expense-bars > div > div {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .live-reports .equipment-performance-list article {
+    grid-template-columns: 25px minmax(0, 1fr);
+  }
+
+  .live-reports .equipment-performance-stats {
+    grid-column: 2;
+    justify-items: start;
+  }
+}
+
+@media(max-width: 380px) {
+  .live-reports .reports-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .live-reports.admin-reports-page {
+    position: static;
+    width: 100%;
+    max-width: none;
+    color: #111;
+  }
+
+  .live-reports .reports-heading-actions,
+  .live-reports .reports-period-tabs,
+  .live-reports .report-type-tabs,
+  .live-reports .reports-search,
+  .live-reports .report-download {
+    display: none !important;
+  }
+
+  .live-reports .reports-chart-grid,
+  .live-reports .reports-insight-grid {
+    display: block;
+    break-inside: auto;
+  }
+
+  .live-reports .reports-panel {
+    margin-bottom: 12px;
+    break-inside: auto;
+    box-shadow: none;
+  }
+
+  .live-reports .reports-table-wrap {
+    overflow: visible;
+  }
+
+  .live-reports .reports-table-wrap table {
+    min-width: 0;
+  }
+
+  .live-reports tr,
+  .live-reports .equipment-performance-list article {
+    break-inside: avoid;
+  }
+
+  .live-reports thead {
+    display: table-header-group;
+  }
+
+  .live-reports .live-report-bars {
+    overflow: visible;
+    height: 150px;
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+
+  .live-reports .report-bar-column {
+    flex-basis: 0;
+    min-width: 0;
+  }
+
+  .live-reports .report-bar-value {
+    font-size: 7px;
+  }
+}
+

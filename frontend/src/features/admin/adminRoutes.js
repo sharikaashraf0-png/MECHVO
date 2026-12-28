@@ -1,0 +1,19 @@
+export const adminRoutes = [
+  { path: '/admin/dashboard', label: 'Dashboard', title: 'Admin dashboard', reference: 'mechvo_admin_dashboard_2', description: 'Fleet activity, bookings, and management overview.' },
+  { path: '/admin/customers', label: 'Customers', title: 'Customer management', reference: 'mechvo_admin_customer_management', description: 'Customer records and account management.' },
+  { path: '/admin/equipment', label: 'Equipment', title: 'Equipment management', reference: 'mechvo_equipment_management', description: 'Equipment records and availability.' },
+  { path: '/admin/rental-listings', label: 'Rental Listings', title: 'Rental listing management', reference: 'rental listing catalogue and stock controls', description: 'Set rental listing prices, photos, and verified physical stock links.' },
+  { path: '/admin/operations', label: 'Equipment Usage Log', title: 'Equipment Usage Log', reference: 'mechvo_equipment_operations and mechvo_admin_equipment_operations_mobile', description: 'Record sample equipment working hours, downtime, and fuel usage.' },
+  { path: '/admin/mobilization', label: 'Mobilization & Return', title: 'Equipment mobilization and return', reference: 'mechvo_equipment_operations and mechvo_admin_equipment_operations_mobile', description: 'Manage live dispatch, delivery, inspection, and return records.' },
+  { path: '/admin/maintenance', label: 'Maintenance', title: 'Maintenance management', reference: 'mechvo_admin_maintenance_management and mechvo_admin_maintenance_management_mobile_1 and mechvo_admin_maintenance_management_mobile_2', description: 'Manage database-backed service schedules and equipment breakdown reports.' },
+  { path: '/admin/bookings', label: 'Bookings', title: 'Booking management', reference: 'mechvo_booking_management', description: 'Rental booking overview and administration.' },
+  { path: '/admin/contracts', label: 'Contracts', title: 'Contract management', reference: 'mechvo_admin_contract_management', description: 'Rental contracts and their status.' },
+  { path: '/admin/quotations', label: 'Quotations', title: 'Quotation management', reference: 'mechvo_admin_quotation_management', description: 'Rental quotations and requests.' },
+  { path: '/admin/payments', label: 'Payments', title: 'Payment management', reference: 'mechvo_admin_payment_management and mechvo_admin_payment_management_mobile and mechvo_payments_invoices and mechvo_payments_invoices_mobile', description: 'Review payment records and manage pending status after manual transaction verification.' },
+  { path: '/admin/support', label: 'Help & Support', title: 'Customer support management', reference: 'customer support request management', description: 'Review customer requests, update statuses, and send responses.' },
+  { path: '/admin/reports', label: 'Reports & Analytics', title: 'Reports and analytics', reference: 'mechvo_admin_reports_and_analytics and mechvo_admin_reports_and_analytics_mobile', description: 'Explore sample rental revenue, fleet utilization, customer activity, operating costs, and demo forecasts.' },
+  { path: '/admin/notifications', label: 'Notifications', title: 'Admin notifications', reference: 'mechvo_admin_notifications and mechvo_admin_notifications_mobile', description: 'Review database notifications and operational alerts.' },
+  { path: '/admin/profile', label: 'Profile', title: 'Admin profile', reference: 'mechvo_admin_profile and mechvo_admin_profile_mobile_1 and mechvo_admin_profile_mobile_2 and mechvo_admin_profile_responsive_1 and mechvo_admin_profile_responsive_2', description: 'Edit sample Admin profile details and review demo-only security settings.' },
+  { path: '/admin/chatbot', label: 'MECHVO AI', title: 'MECHVO AI', reference: 'mechvo_admin_ai_chatbot_mobile', description: 'Read-only admin database insights and experimental predictive model scenarios.' },
+]
+

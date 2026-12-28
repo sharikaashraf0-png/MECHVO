@@ -1,0 +1,126 @@
+{
+    "project": "MECHVO Predictive Maintenance",
+    "dataset": "predictive_maintenance_synthetic_v2.csv",
+    "data_source": "Synthetic academic dataset",
+    "target": "failure_next_30d",
+    "prediction_horizon": "30 days",
+    "training_period": "2024-01 to 2025-06",
+    "validation_period": "2025-07 to 2025-11",
+    "excluded_period": "2025-12",
+    "testing_period": "2026-01 to 2026-12",
+    "training_records": 1854,
+    "validation_records": 515,
+    "testing_records": 1236,
+    "selected_threshold": 0.27,
+    "features": [
+        "equipment_age_months",
+        "cumulative_operating_hours",
+        "operating_hours_last_30d",
+        "idle_hours_last_30d",
+        "breakdown_hours_last_90d",
+        "days_since_last_maintenance",
+        "maintenance_count_last_365d",
+        "breakdown_count_last_365d",
+        "fuel_liters_last_30d",
+        "equipment_category=Cranes & Lifting Equipment",
+        "equipment_category=Gardening & Landscaping Equipment",
+        "equipment_category=Industrial & Special Equipment",
+        "equipment_category=Large Construction Machinery",
+        "equipment_category=Medium Construction Equipment",
+        "equipment_category=Road Construction Equipment",
+        "equipment_category=Small Equipment & Tools",
+        "equipment_category=Transport & Material Handling",
+        "equipment_category=Trucks",
+        "previous_fault_type=Battery failure",
+        "previous_fault_type=Belt wear",
+        "previous_fault_type=Blade wear",
+        "previous_fault_type=Brake system",
+        "previous_fault_type=Brake wear",
+        "previous_fault_type=Component wear",
+        "previous_fault_type=Conveyor issue",
+        "previous_fault_type=Cooling system",
+        "previous_fault_type=Electrical issue",
+        "previous_fault_type=Engine issue",
+        "previous_fault_type=Engine overheating",
+        "previous_fault_type=Engine wear",
+        "previous_fault_type=Filter blockage",
+        "previous_fault_type=Fuel system",
+        "previous_fault_type=Hydraulic system",
+        "previous_fault_type=Motor failure",
+        "previous_fault_type=Motor issue",
+        "previous_fault_type=None",
+        "previous_fault_type=Overheating",
+        "previous_fault_type=Roller wear",
+        "previous_fault_type=Track wear",
+        "previous_fault_type=Transmission issue",
+        "previous_fault_type=Tyre wear",
+        "previous_fault_type=Vibration system",
+        "previous_fault_type=Wire rope wear"
+    ],
+    "algorithm": "Logistic Regression",
+    "iterations": 2500,
+    "validation": {
+        "accuracy": 0.501,
+        "balanced_accuracy": 0.5683,
+        "precision": 0.3197,
+        "recall": 0.7183,
+        "f1_score": 0.4425,
+        "confusion_matrix": [
+            [
+                156,
+                217
+            ],
+            [
+                40,
+                102
+            ]
+        ],
+        "test_positive_records": 142,
+        "test_negative_records": 373
+    },
+    "baseline": {
+        "accuracy": 0.7379,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "confusion_matrix": [
+            [
+                912,
+                0
+            ],
+            [
+                324,
+                0
+            ]
+        ],
+        "test_positive_records": 324,
+        "test_negative_records": 912
+    },
+    "model": {
+        "accuracy": 0.4417,
+        "balanced_accuracy": 0.5541,
+        "precision": 0.2916,
+        "recall": 0.7901,
+        "f1_score": 0.426,
+        "confusion_matrix": [
+            [
+                290,
+                622
+            ],
+            [
+                68,
+                256
+            ]
+        ],
+        "test_positive_records": 324,
+        "test_negative_records": 912
+    },
+    "model_file": "C:\\Users\\shari\\OneDrive\\Documents\\mechvo\\backend\\models\\predictive_maintenance_model_v2.json",
+    "limitations": [
+        "Dataset is synthetically generated for academic research.",
+        "Evaluation does not establish real-world predictive accuracy.",
+        "Predictions are prototype estimates based on generated data.",
+        "Real operational data is required for field validation."
+    ]
+}

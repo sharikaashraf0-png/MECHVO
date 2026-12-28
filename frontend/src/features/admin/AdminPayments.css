@@ -1,0 +1,82 @@
+.admin-payments-page{max-width:1500px;margin:0 auto;padding:4px 0 28px;color:#202b38}.admin-payments-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 16px}.payment-eyebrow{margin:0;color:#a9630f;font-size:9px;font-weight:850;letter-spacing:.12em}.admin-payments-heading h1{margin:6px 0;color:#172536;font-size:27px}.admin-payments-heading p:last-child{margin:0;color:#778496;font-size:12px}.payment-primary,.payment-secondary{border:0;border-radius:8px;padding:10px 13px;font:inherit;font-size:10px;font-weight:800;cursor:pointer}.payment-primary{background:#ef8e21;color:#fff}.payment-primary:disabled{opacity:.5;cursor:not-allowed}.payment-secondary{border:1px solid #e0e5eb;background:#fff;color:#455267}.payment-sample-banner{padding:10px 13px;border:1px solid #f0dfc8;border-radius:8px;background:#fff8ed;color:#75542a;font-size:10px}.payment-sample-banner b{margin-right:8px;color:#98590d;font-size:9px;letter-spacing:.06em}.payment-notice{padding:9px 12px;border-radius:7px;background:#edf8f0;color:#286843;font-size:11px}.payment-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.payment-summary article{display:grid;gap:6px;min-height:82px;padding:13px;border:1px solid #e7ebf0;border-radius:10px;background:#fff;box-shadow:0 3px 10px #26374a08}.payment-summary article span{color:#7b8694;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.payment-summary article strong{color:#172536;font-size:23px}.payment-summary article small{color:#929daa;font-size:9px}.payment-summary article .payment-overdue-number{color:#c04d42}.payment-records{overflow:hidden;border:1px solid #e5e9ef;border-radius:10px;background:white}.payment-records>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px}.payment-records>header h2{margin:4px 0 0;color:#172536;font-size:16px}.payment-search{display:flex;align-items:center;gap:7px;width:min(380px,100%);padding:8px 10px;border:1px solid #e2e6eb;border-radius:7px;color:#98a2ae}.payment-search input{width:100%;border:0;outline:0;color:#3b4758;font:inherit;font-size:10px}.payment-filter-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-top:1px solid #eff1f4;border-bottom:1px solid #eff1f4;background:#fafbfd}.payment-filter-tabs{display:flex;gap:5px;flex-wrap:wrap}.payment-filter-tabs button{border:1px solid transparent;border-radius:6px;padding:7px 9px;background:transparent;color:#687588;font:inherit;font-size:9px;cursor:pointer}.payment-filter-tabs button.active{border-color:#e5eaf2;background:white;color:#314869;font-weight:800}.payment-filter-row>small{color:#8c96a3;font-size:8px;white-space:nowrap}.payment-table-wrap{overflow-x:auto}.payment-table-wrap table{width:100%;border-collapse:collapse;text-align:left}.payment-table-wrap th{padding:10px;background:#f1f4fb;color:#798496;font-size:8px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}.payment-table-wrap td{padding:11px 9px;border-top:1px solid #eff1f4;color:#445164;font-size:9px;vertical-align:middle}.payment-table-wrap td strong,.payment-table-wrap td small{display:block}.payment-table-wrap td strong{color:#344256;font-size:9px}.payment-table-wrap td small{max-width:180px;margin-top:4px;overflow:hidden;color:#8b95a2;font-size:8px;text-overflow:ellipsis;white-space:nowrap}.admin-payment-status{display:inline-flex;padding:5px 8px;border-radius:18px;font-size:8px;font-weight:850;white-space:nowrap}.payment-paid{background:#e6f4eb;color:#348050}.payment-pending{background:#fff0dc;color:#a36416}.payment-partial{background:#edf0ff;color:#5e62a6}.payment-overdue{background:#ffeded;color:#b74d44}.payment-row-actions{display:flex;gap:4px}.payment-row-actions button,.payment-mobile-list footer button{border:0;border-radius:5px;padding:6px 7px;background:#edf2ff;color:#4d6287;font:inherit;font-size:8px;font-weight:750;cursor:pointer}.payment-row-actions .payment-delete,.payment-mobile-list footer .payment-delete{background:#fff0ed;color:#b04b40}.payment-empty{padding:22px;text-align:center;color:#7d8997;font-size:11px}.payment-mobile-list{display:none}.payment-footnote{margin:9px 2px;color:#919ba7;font-size:9px}
+.payment-failed{background:#ffeded;color:#b74d44}.payment-refunded{background:#edf0ff;color:#5e62a6}.payment-error{margin:10px 0;padding:9px 12px;border-radius:7px;background:#ffeded;color:#a83232;font-size:10px}.payment-manual-note{margin:10px 0 0;padding:9px;border-radius:7px;background:#fff8ed;color:#75542a;font-size:9px;line-height:1.5}.payment-status-form{display:grid;gap:8px}.payment-status-form label{display:grid;gap:5px;color:#566477;font-size:9px;font-weight:750}.payment-status-form input,.payment-status-form select{box-sizing:border-box;width:100%;padding:9px;border:1px solid #dfe4e9;border-radius:7px;background:white;color:#344256;font:inherit;font-size:10px}.payment-status-form small{color:#8a7657;font-size:8px;line-height:1.5}.payment-status-form button{justify-self:end}.payment-primary:disabled,.payment-secondary:disabled{opacity:.55;cursor:not-allowed}
+.payment-overlay{position:fixed;z-index:120;inset:0;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px;background:#1522358a;backdrop-filter:blur(2px)}.payment-dialog{width:min(780px,100%);box-sizing:border-box;margin:auto;padding:16px;border-radius:12px;background:white;box-shadow:0 16px 55px #101e3440}.payment-dialog>header{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}.payment-dialog h2{margin:5px 0;color:#172536;font-size:18px}.payment-dialog header p{margin:0;color:#85909e;font-size:9px}.payment-dialog>header>button,.invoice-detail-head>button{width:30px;height:30px;border:0;border-radius:7px;background:#f1f3f5;color:#596574;font-size:19px;cursor:pointer}.payment-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.payment-form-grid label,.record-payment label{display:grid;align-content:start;gap:5px;color:#566477;font-size:9px;font-weight:750}.payment-form-grid input,.payment-form-grid select,.payment-form-grid textarea,.record-payment input,.record-payment select{box-sizing:border-box;width:100%;min-width:0;padding:9px;border:1px solid #dfe4e9;border-radius:7px;background:white;color:#344256;font:inherit;font-size:10px}.payment-form-grid textarea{resize:vertical}.payment-form-grid small{color:#8a95a3;font-size:8px;font-weight:400}.payment-wide{grid-column:1/-1}.invoice-calculation{display:grid;gap:7px;margin-top:12px;padding:11px;border-radius:8px;background:#f5f7fb}.invoice-calculation>div{display:flex;justify-content:space-between;gap:12px;color:#657286;font-size:9px}.invoice-calculation strong{color:#344256}.invoice-calculation .invoice-total{padding-top:8px;border-top:1px solid #e0e5ed;color:#18283b;font-size:11px;font-weight:800}.invoice-calculation .invoice-total strong{font-size:14px}.payment-error{color:#b34136;font-size:10px}.payment-dialog>footer{display:flex;justify-content:flex-end;gap:7px;margin-top:12px}
+.payment-detail{width:min(760px,100%);padding:0;overflow:hidden}.print-invoice{padding:20px}.print-brand{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:2px solid #ed9128}.print-brand>div{display:grid;gap:3px}.print-brand strong{color:#172536;font-size:21px;letter-spacing:.08em}.print-brand small{color:#a15d0c;font-size:8px;letter-spacing:.16em}.print-brand>span{color:#969eaa;font-size:8px;font-weight:800}.invoice-detail-head{display:flex;justify-content:space-between;align-items:flex-start;margin:14px 0}.invoice-detail-head h2{margin:5px 0;font-size:20px}.invoice-parties{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px;border-radius:8px;background:#f5f7fb}.invoice-parties>div{display:grid;gap:5px}.invoice-parties small{color:#8b95a2;font-size:8px;font-weight:850;letter-spacing:.05em}.invoice-parties strong,.invoice-parties span{color:#425064;font-size:9px}.invoice-machine{display:flex;justify-content:space-between;gap:10px;margin:12px 0;padding:11px;border:1px solid #e8ebef;border-radius:7px;color:#344256;font-size:10px}.invoice-machine span{color:#818c9a}.invoice-detail-lines{display:grid;gap:8px;padding:0 2px}.invoice-detail-lines>div{display:flex;justify-content:space-between;gap:12px;color:#5e6b7d;font-size:9px}.invoice-detail-lines strong{color:#39485c}.invoice-detail-lines .invoice-grand-total{padding:8px 0;border-top:1px solid #e5e9ef;color:#172536;font-size:11px;font-weight:850}.invoice-detail-lines .invoice-grand-total strong{font-size:12px}.invoice-notes{color:#778394;font-size:9px}.payment-history{margin-top:14px;padding:11px;border:1px solid #e7ebef;border-radius:8px}.payment-history h3,.record-payment h3{margin:0 0 8px;color:#344256;font-size:11px}.payment-history>p{color:#8a95a2;font-size:9px}.payment-history ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}.payment-history li{display:flex;justify-content:space-between;gap:8px;padding-bottom:7px;border-bottom:1px solid #eef0f3}.payment-history li div{display:grid;gap:3px}.payment-history li strong{color:#465469;font-size:9px}.payment-history li small{color:#8b95a2;font-size:8px}.payment-history li>b{color:#344256;font-size:10px}.record-payment{margin-top:10px;padding:11px;border-radius:8px;background:#fff8ee}.record-payment form{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:8px}.record-payment>small{display:block;margin-top:7px;color:#8a7657;font-size:8px}.invoice-actions{padding:10px 20px;border-top:1px solid #edf0f3}.invoice-actions .payment-primary{background:#172536}.no-print{}
+@media(max-width:1050px){.payment-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.payment-records>header{align-items:stretch;flex-direction:column}.payment-search{box-sizing:border-box;width:100%}}
+@media(max-width:700px){.admin-payments-heading{align-items:stretch;flex-direction:column}.admin-payments-heading h1{font-size:23px}.payment-summary{gap:7px}.payment-summary article{min-height:68px;padding:10px}.payment-summary article strong{font-size:19px}.payment-summary article span{font-size:8px}.payment-filter-row{align-items:flex-start;flex-direction:column}.payment-filter-tabs{display:grid;width:100%;grid-template-columns:repeat(3,1fr)}.payment-filter-tabs button{padding:7px 4px}.payment-table-wrap{display:none}.payment-mobile-list{display:grid;gap:8px;padding:9px}.payment-mobile-list article{padding:10px;border:1px solid #e7ebf0;border-radius:8px}.payment-mobile-list article>header{display:flex;justify-content:space-between;gap:7px}.payment-mobile-list article>header>div{display:grid;gap:4px}.payment-mobile-list article>header strong{color:#344256;font-size:10px}.payment-mobile-list article>header small{color:#8b95a2;font-size:8px}.payment-mobile-list article>p{color:#667386;font-size:9px}.payment-mobile-facts{display:grid;grid-template-columns:1fr 1fr;gap:7px;color:#5d6b7e;font-size:8px}.payment-mobile-list footer{display:flex;gap:5px;margin-top:10px}.payment-mobile-list footer button{flex:1;padding:7px 4px}.payment-overlay{padding:8px}.payment-dialog{padding:12px}.payment-detail{padding:0}.print-invoice{padding:12px}.record-payment form{grid-template-columns:1fr 1fr}.record-payment form button{grid-column:1/-1}.print-brand>span{max-width:120px;text-align:right;font-size:7px}.invoice-parties{gap:8px;padding:9px}}
+@media print{@page{margin:14mm}.payment-overlay{position:static;display:block;overflow:visible;padding:0;background:white}.payment-detail{width:100%;max-width:none;margin:0;padding:0;overflow:visible;box-shadow:none}.print-invoice{padding:0}.no-print,.payment-overlay .payment-detail>footer{display:none!important}.payment-history,.invoice-parties,.invoice-machine{break-inside:avoid}body *{visibility:hidden!important}.payment-detail,.payment-detail *{visibility:visible!important}.payment-detail{position:absolute;inset:0}}
+.payment-booking-balance strong,.payment-booking-balance small{display:block}.payment-booking-balance strong{color:#344256;font-size:8px}.payment-booking-balance small{margin-top:3px;color:#778496;font-size:8px;white-space:nowrap}.payment-overpaid-note{color:#b34136!important;font-weight:750}.payment-form-grid label small{color:#778496;font-size:8px;font-weight:500}.payment-summary article:nth-child(3) strong{color:#9a5c14}
+
+
+/* MECHVO payment final refinement */
+
+.admin-payments-page .payment-summary article {
+    min-width: 0;
+}
+
+.admin-payments-page .payment-summary strong {
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-payments-page .payment-dialog {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.admin-payments-page .payment-receipt-note {
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 12px;
+    margin: 14px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.admin-payments-page button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.admin-payments-page .payment-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+@media (max-width: 800px) {
+    .admin-payments-page .payment-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-payments-page .payment-dialog {
+        width: min(94vw, 640px);
+    }
+
+    .admin-payments-page .payment-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 420px) {
+    .admin-payments-page .payment-summary strong {
+        font-size: 17px;
+    }
+}
+
+@media print {
+    .admin-payments-page .payment-history,
+    .admin-payments-page .no-print {
+        display: none !important;
+    }
+
+    .admin-payments-page .payment-dialog {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .admin-payments-page .print-invoice {
+        color: #000 !important;
+        background: #fff !important;
+    }
+}

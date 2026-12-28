@@ -1,0 +1,74 @@
+.admin-documents-page { max-width: 1500px; margin: 0 auto; padding: 4px 0 28px; color: #202b38; }
+.admin-documents-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 4px 0 15px; }
+.admin-documents-eyebrow { margin: 0; color: #a9630f; font-size: 9px; font-weight: 850; letter-spacing: .12em; }
+.admin-documents-heading h1 { margin: 6px 0; color: #172536; font-size: 27px; }
+.admin-documents-heading p:last-child { margin: 0; color: #778496; font-size: 12px; }
+.admin-documents-count { padding: 8px 11px; border-radius: 20px; background: #fff0dc; color: #92560e; font-size: 9px; font-weight: 800; white-space: nowrap; }
+.admin-document-upload,.admin-document-list-panel { margin-bottom: 13px; overflow: hidden; border: 1px solid #e5e9ef; border-radius: 10px; background: #fff; }
+.admin-document-upload { padding: 13px; }
+.admin-document-upload-heading,.admin-document-list-panel>header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.admin-document-upload-heading h2,.admin-document-list-panel>header h2 { margin: 4px 0 0; color: #172536; font-size: 15px; }
+.admin-document-upload-heading>span,.admin-document-toolbar>span { color: #8993a0; font-size: 8px; }
+.admin-document-upload-grid { display: grid; grid-template-columns: minmax(180px, 1.2fr) minmax(150px, 1fr) minmax(200px, 1.2fr) auto; align-items: end; gap: 9px; margin-top: 11px; }
+.admin-document-upload-grid label,.admin-document-edit label { display: grid; min-width: 0; gap: 5px; color: #566477; font-size: 9px; font-weight: 750; }
+.admin-document-upload-grid input,.admin-document-upload-grid select,.admin-document-edit select,.admin-document-search input { box-sizing: border-box; width: 100%; min-width: 0; padding: 9px; border: 1px solid #dfe4e9; border-radius: 7px; background: #fff; color: #344256; font: inherit; font-size: 9px; }
+.admin-document-upload-grid label small { color: #7d8997; font-size: 8px; font-weight: 400; }
+.admin-document-upload-grid>button,.admin-document-edit>button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 7px; background: #ef8e21; color: #fff; font: inherit; font-size: 9px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.admin-document-upload-grid>button:disabled,.admin-document-edit>button:disabled,.admin-document-file-actions button:disabled { opacity: .55; cursor: not-allowed; }
+.admin-document-upload>progress { width: 100%; height: 7px; margin-top: 10px; accent-color: #df8419; }
+.admin-document-upload-help,.admin-document-state { margin: 10px 0 0; padding: 12px; border-radius: 8px; background: #f5f7fb; color: #68768b; font-size: 10px; }
+.admin-document-state-error { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #ffebeb; color: #a83232; }
+.admin-document-state-error p { margin: 0; }
+.admin-document-state-error button { border: 0; border-radius: 6px; padding: 7px 10px; background: #fff; color: #8e2929; font: inherit; font-size: 9px; font-weight: 750; cursor: pointer; }
+.admin-document-error,.admin-document-success { margin: 9px 0 0; padding: 9px 11px; border-radius: 7px; font-size: 9px; }
+.admin-document-error { background: #ffebeb; color: #a83232; }
+.admin-document-success { background: #e8f5ee; color: #1b8050; }
+.admin-document-list-panel>header { padding: 13px 15px; }
+.admin-document-search { display: flex; align-items: center; gap: 7px; width: min(390px, 100%); color: #8d98a7; }
+.admin-document-search .material-symbols-outlined { font-size: 18px; }
+.admin-document-search input { background: #f8f9fc; }
+.admin-document-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 14px; border-top: 1px solid #eff1f4; border-bottom: 1px solid #eff1f4; background: #fafbfd; }
+.admin-document-tabs { display: flex; gap: 5px; overflow-x: auto; }
+.admin-document-tabs button { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #687588; font: inherit; font-size: 9px; cursor: pointer; }
+.admin-document-tabs button.is-active { border-color: #e5eaf2; background: white; color: #314869; font-weight: 800; }
+.admin-document-tabs button span { min-width: 14px; padding: 2px 4px; border-radius: 12px; background: #edf2ff; text-align: center; }
+.admin-document-toolbar>span { white-space: nowrap; }
+.admin-document-cards { display: grid; gap: 9px; padding: 10px; }
+.admin-document-card { min-width: 0; padding: 12px; border: 1px solid #e7ebf0; border-radius: 9px; background: #fff; }
+.admin-document-card>header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.admin-document-card>header>div { min-width: 0; }
+.admin-document-card>header h3 { overflow-wrap: anywhere; margin: 4px 0; color: #172536; font-size: 12px; }
+.admin-document-card>header small { color: #718097; font-size: 9px; }
+.admin-document-type { color: #a85e00; font-size: 8px; font-weight: 800; text-transform: uppercase; }
+.admin-document-status { flex: 0 0 auto; padding: 5px 8px; border-radius: 14px; background: #edf2ff; color: #526782; font-size: 8px; font-weight: 800; text-transform: capitalize; }
+.admin-document-status.document-status-uploaded { background: #fff1d4; color: #986400; }
+.admin-document-status.document-status-under_review { background: #eaf0ff; color: #526989; }
+.admin-document-status.document-status-approved,.admin-document-status.document-status-issued { background: #e8f5ee; color: #1b8050; }
+.admin-document-status.document-status-rejected { background: #ffebeb; color: #b43c3c; }
+.admin-document-status.document-status-archived { background: #edf0f5; color: #667386; }
+.admin-document-facts { display: flex; flex-wrap: wrap; gap: 8px 15px; margin: 9px 0; color: #758197; font-size: 8px; }
+.admin-document-file-actions { display: flex; gap: 6px; }
+.admin-document-file-actions button { min-height: 30px; padding: 0 10px; border: 0; border-radius: 6px; background: #eaf0ff; color: #36465e; font: inherit; font-size: 8px; font-weight: 750; cursor: pointer; }
+.admin-document-file-actions button:first-child { background: #172536; color: #fff; }
+.admin-document-edit { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(150px, 1fr) auto; align-items: end; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #edf0f4; }
+.admin-document-edit>button { background: #ef8e21; }
+.admin-document-edit>button:disabled { background: #9da5af; }
+.admin-documents-footnote { margin: 9px 2px; color: #8993a0; font-size: 9px; }
+
+@media(max-width:900px) {
+  .admin-document-upload-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-document-upload-grid>button { min-height: 36px; }
+}
+@media(max-width:700px) {
+  .admin-documents-heading { align-items: flex-start; flex-direction: column; }
+  .admin-documents-heading h1 { font-size: 23px; }
+  .admin-document-upload { padding: 10px; }
+  .admin-document-upload-heading,.admin-document-list-panel>header { align-items: stretch; flex-direction: column; }
+  .admin-document-upload-grid,.admin-document-edit { grid-template-columns: minmax(0, 1fr); }
+  .admin-document-upload-grid>button,.admin-document-edit>button { width: 100%; }
+  .admin-document-search { box-sizing: border-box; width: 100%; }
+  .admin-document-toolbar { align-items: flex-start; flex-direction: column; }
+  .admin-document-tabs { width: 100%; }
+  .admin-document-card { padding: 9px; }
+  .admin-document-card>header { flex-direction: column; }
+}

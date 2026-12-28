@@ -1,0 +1,414 @@
+﻿.business-ai {
+  margin: 16px 0;
+  border: 1px solid #dce3ed;
+  min-width: 0;
+}
+
+.business-ai-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.business-ai-eyebrow {
+  color: #526e91;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.business-ai-heading h2 {
+  margin: 7px 0;
+  color: #20334d;
+  font-size: 20px;
+}
+
+.business-ai-heading p {
+  color: #68758a;
+  font-size: 12px;
+}
+
+.business-ai-badge {
+  padding: 7px 10px;
+  background: #edf1f7;
+  color: #52627a;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.business-ai-notice {
+  padding: 12px;
+  margin: 14px 0;
+  border: 1px solid #e7d8b8;
+  border-radius: 7px;
+  background: #fff9ee;
+  color: #775c29;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.business-ai-form {
+  padding: 16px;
+  background: #f6f8fb;
+  border-radius: 9px;
+  margin-bottom: 20px;
+}
+
+.business-ai h3 {
+  margin: 18px 0 12px;
+  font-size: 14px;
+  color: #253951;
+}
+
+.business-ai-form h3 {
+  margin-top: 0;
+}
+
+.business-ai-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.business-ai-controls label {
+  min-width: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.business-ai-controls label span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #43546b;
+}
+
+.business-ai-controls input {
+  width: 100%;
+  accent-color: #e98032;
+}
+
+.business-ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.business-ai-primary,
+.business-ai-secondary {
+  border-radius: 7px;
+  padding: 11px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.business-ai-primary {
+  background: #e98032;
+  color: white;
+  border: 1px solid #e98032;
+}
+
+.business-ai-secondary {
+  background: white;
+  color: #33445c;
+  border: 1px solid #d5deea;
+}
+
+.business-ai button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.business-ai-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.business-ai-metrics article {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #dce4ef;
+  border-top: 3px solid #e98032;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.business-ai-metrics article:nth-child(2) {
+  border-top-color: #3c6eaa;
+}
+
+.business-ai-metrics article:nth-child(3) {
+  border-top-color: #37836a;
+}
+
+.business-ai-metrics span {
+  font-size: 12px;
+  color: #475a73;
+}
+
+.business-ai-metrics strong {
+  font-size: clamp(17px, 2vw, 25px);
+  overflow-wrap: anywhere;
+  color: #24354d;
+}
+
+.business-ai-metrics small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #718096;
+}
+
+.business-ai-expense {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 13px;
+  border-radius: 7px;
+  background: #f3f6fa;
+  color: #34465d;
+  font-size: 13px;
+}
+
+.business-ai-demand {
+  display: grid;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.business-ai-demand-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #40536c;
+}
+
+.business-ai-track {
+  height: 10px;
+  background: #eaf0f6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.business-ai-track i {
+  display: block;
+  height: 100%;
+  background: #e98032;
+  border-radius: 6px;
+}
+
+.business-ai-note,
+.business-ai-evaluation {
+  color: #68788e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.business-ai-evaluation {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid #e0e6ef;
+  border-radius: 7px;
+}
+
+.business-ai-evaluation summary {
+  color: #334b69;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media(max-width: 760px) {
+  .business-ai-controls,
+  .business-ai-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .business-ai-form {
+    display: none !important;
+  }
+
+  .business-ai-metrics article,
+  .business-ai-demand > div {
+    break-inside: avoid;
+  }
+
+  .business-ai-track {
+    print-color-adjust: exact;
+  }
+}
+
+/* MECHVO FORECAST FINAL POLISH */
+
+.business-ai-result-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.business-ai-result-toolbar > span {
+  font-size: 12px;
+  color: #68788e;
+}
+
+.business-ai-applied {
+  margin: 14px 0;
+  padding: 14px;
+  background: #f5f7fa;
+  border: 1px solid #e0e6ef;
+  border-radius: 8px;
+}
+
+.business-ai-applied h3 {
+  margin-top: 0;
+}
+
+.business-ai-assumption-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.business-ai-assumption-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.business-ai-assumption-grid span {
+  color: #62738a;
+  font-size: 11px;
+}
+
+.business-ai-assumption-grid strong {
+  color: #263b56;
+  font-size: 15px;
+}
+
+.business-ai-applied p {
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #68788e;
+}
+
+.business-ai-financial-chart {
+  display: grid;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid #e0e6ef;
+  border-radius: 8px;
+}
+
+.business-ai-track .financial-bar-revenue {
+  background: #3c6eaa;
+}
+
+.business-ai-track .financial-bar-expenses {
+  background: #e98032;
+}
+
+.business-ai-track .financial-bar-profit {
+  background: #37836a;
+}
+
+.business-ai-track .financial-bar-loss {
+  background: #b84d4d;
+}
+
+.business-ai-limitations h3 {
+  margin-top: 0;
+}
+
+.business-ai-limitations ul {
+  display: block !important;
+  list-style: disc outside !important;
+  padding-left: 22px !important;
+  margin: 10px 0 !important;
+}
+
+.business-ai-limitations li {
+  display: list-item !important;
+  color: #43546b !important;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 6px;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.business-ai-limitations li span {
+  display: inline !important;
+  color: inherit !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.business-ai table td small {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  color: #68788e;
+}
+
+.business-ai .reports-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 760px) {
+  .business-ai-assumption-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .business-ai-demand-label {
+    flex-wrap: wrap;
+  }
+
+  .business-ai-result-toolbar button {
+    width: 100%;
+  }
+}
+
+@media print {
+  .business-ai-result-toolbar button,
+  .business-ai-form {
+    display: none !important;
+  }
+
+  .business-ai-applied,
+  .business-ai-financial-chart,
+  .business-ai-limitations {
+    break-inside: avoid;
+  }
+
+  .business-ai-track,
+  .business-ai-track i {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .business-ai-limitations li,
+  .business-ai-limitations li span {
+    visibility: visible !important;
+    color: #222 !important;
+  }
+}
+

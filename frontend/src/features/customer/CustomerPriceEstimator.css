@@ -1,0 +1,110 @@
+.customer-price-estimator { width: min(100%, 1440px); margin: 0 auto; color: #0b1c30; }
+.price-estimator-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; color: #758197; font-size: 11px; }
+.price-estimator-breadcrumb strong { color: #26344a; }
+.price-estimator-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.price-estimator-header h1 { margin: 9px 0 5px; color: #17243a; font-size: clamp(28px, 3vw, 38px); letter-spacing: -.03em; }
+.price-estimator-header p { max-width: 680px; margin: 0; color: #69768b; font-size: 13px; line-height: 1.55; }
+.price-estimator-live-tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 20px; background: #fff0df; color: #904d00; font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.price-estimator-live-tag i { width: 6px; height: 6px; border-radius: 50%; background: #d27800; }
+.price-estimator-header-icon { display: grid; width: 50px; height: 50px; flex: 0 0 auto; place-items: center; border-radius: 12px; background: #fff0df; color: #904d00; }
+.price-estimator-header-icon .material-symbols-outlined { font-size: 26px; }
+.price-estimator-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, .83fr); align-items: start; gap: 18px; }
+.price-estimator-input-panel, .price-estimator-result { min-width: 0; padding: 20px; border: 1px solid #e4e9f0; border-radius: 12px; background: #fff; box-shadow: 0 3px 13px #17243a0a; }
+.price-estimator-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 19px; }
+.price-estimator-panel-heading > div { display: flex; align-items: center; gap: 9px; }
+.price-estimator-accent { width: 5px; height: 22px; border-radius: 4px; background: #fe932c; }
+.price-estimator-panel-heading h2 { margin: 0; font-size: 17px; }
+.price-estimator-panel-heading button { border: 0; background: transparent; color: #68768b; font: inherit; font-size: 10px; cursor: pointer; }
+.price-estimator-panel-heading button:hover { color: #904d00; }
+.estimator-field { display: flex; flex-direction: column; gap: 7px; color: #344258; font-size: 11px; font-weight: 700; }
+.estimator-field select, .estimator-field input { box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #d9e1ec; border-radius: 8px; outline: 0; background: #eef3ff; color: #24334a; font: inherit; font-size: 12px; font-weight: 500; }
+.estimator-field select:focus, .estimator-field input:focus { border-color: #904d00; box-shadow: 0 0 0 3px #fe932c2b; }
+.estimator-search-control { display: flex; gap: 7px; }
+.estimator-search-control input { min-width: 0; }
+.estimator-search-control input:focus-visible, .estimator-search-clear:focus-visible, .estimator-search-results li:focus-visible { outline: 3px solid #fe932c80; outline-offset: 2px; }
+.estimator-search-clear { flex: 0 0 auto; min-width: 54px; border: 1px solid #d9e1ec; border-radius: 8px; background: #fff; color: #52647b; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.estimator-search-clear:hover { border-color: #904d00; color: #904d00; }
+.estimator-search-results { display: grid; max-height: 260px; overflow-y: auto; margin: 7px 0 0; padding: 0; border: 1px solid #d9e1ec; border-radius: 8px; background: #fff; list-style: none; }
+.estimator-search-results li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px 10px; padding: 10px 12px; border-bottom: 1px solid #edf0f4; cursor: pointer; }
+.estimator-search-results li:last-child { border-bottom: 0; }
+.estimator-search-results li:hover, .estimator-search-results li.is-active { background: #fff8ed; }
+.estimator-search-results li strong { overflow: hidden; color: #26344a; font-size: 11px; text-overflow: ellipsis; }
+.estimator-search-results li > span { color: #904d00; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.estimator-search-status { grid-column: 1 / -1; font-size: 9px; font-weight: 700; }
+.estimator-search-status.is-available { color: #207044; }
+.estimator-search-status.is-enquiry { color: #8c5100; }
+.estimator-search-status.is-unavailable { color: #a33c35; }
+.estimator-search-empty { margin: 7px 0 0; padding: 10px 12px; border: 1px solid #e4e9f0; border-radius: 8px; color: #68768b; font-size: 11px; }
+.estimator-selected-listing { margin: 7px 0 0; color: #758197; font-size: 10px; font-weight: 500; }
+.estimator-selected-listing strong { color: #344258; }
+.estimator-duration-field { margin-top: 16px; }
+.estimator-dates-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.estimator-validation { margin: 8px 0 0; color: #b42318; font-size: 11px; }
+.estimator-duration { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 11px; border-radius: 8px; background: #eaf0ff; color: #5f6d82; font-size: 11px; }
+.estimator-duration .material-symbols-outlined { color: #904d00; font-size: 18px; }
+.estimator-duration strong { margin-left: auto; color: #904d00; font-size: 14px; }
+.estimator-state { margin: 12px 0; color: #68768b; font-size: 11px; line-height: 1.5; }
+.estimator-state-error { color: #b42318; }
+.estimator-state button { margin-top: 5px; padding: 7px 10px; border: 1px solid #d9e1ec; border-radius: 6px; background: #fff; color: #344258; font: inherit; font-weight: 700; cursor: pointer; }
+.estimator-state button:hover { border-color: #904d00; color: #904d00; }
+.estimator-calculation-note { display: flex; align-items: flex-start; gap: 7px; margin-top: 17px; padding: 10px; border-radius: 8px; background: #fff8ed; color: #6e5a43; }
+.estimator-calculation-note .material-symbols-outlined { color: #a75a00; font-size: 17px; }
+.estimator-calculation-note p { margin: 0; font-size: 10px; line-height: 1.5; }
+.price-estimator-result { position: sticky; top: 18px; overflow: hidden; border-top: 4px solid #131b2e; }
+.estimator-result-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 15px; }
+.estimator-result-topline > span:first-child { display: inline-flex; align-items: center; gap: 6px; color: #52647b; font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.estimator-result-topline i { width: 6px; height: 6px; border-radius: 50%; background: #32a36d; }
+.estimator-confidence { padding: 5px 7px; border-radius: 14px; background: #eef3ff; color: #5a6881; font-size: 8px; font-weight: 700; }
+.estimator-equipment-card { display: flex; align-items: center; gap: 11px; padding-bottom: 14px; border-bottom: 1px solid #e9edf3; }
+.estimator-equipment-card img { width: 86px; height: 66px; flex: 0 0 auto; border-radius: 7px; background: #edf1f5; object-fit: cover; }
+.estimator-equipment-card div { min-width: 0; }
+.estimator-equipment-card div > span { color: #a45c00; font-size: 8px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.estimator-equipment-card h2 { margin: 4px 0; color: #1d2b40; font-size: 13px; line-height: 1.35; }
+.estimator-equipment-card p { margin: 0; color: #718097; font-size: 9px; }
+.estimator-equipment-card .estimator-availability { display: inline-flex; margin-top: 4px; padding: 4px 7px; border-radius: 12px; background: #f0f2f5; font-size: 9px; font-weight: 700; }
+.estimator-availability.is-available { background: #e8f6ee; color: #207044; }
+.estimator-availability.is-enquiry { background: #fff2df; color: #8c5100; }
+.estimator-availability.is-unavailable { background: #fcebea; color: #a33c35; }
+.estimator-daily-rate { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0; padding: 12px; border-radius: 8px; background: #f5f7fc; }
+.estimator-daily-rate > div > span, .estimator-daily-rate > span { display: block; color: #758197; font-size: 9px; }
+.estimator-daily-rate > div > strong { display: block; margin-top: 4px; color: #904d00; font-size: 23px; }
+.estimator-daily-rate > div > strong small { color: #758197; font-size: 10px; font-weight: 500; }
+.estimator-daily-rate > span { text-align: right; }
+.estimator-breakdown-title { margin: 16px 0 9px; color: #344258; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.estimator-breakdown-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; color: #66748a; font-size: 10px; }
+.estimator-breakdown-row strong { flex: 0 0 auto; color: #26344a; }
+.estimator-total-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 5px; padding-top: 12px; border-top: 1px solid #dce3ec; }
+.estimator-total-row span { color: #17243a; font-size: 13px; font-weight: 700; }
+.estimator-total-row strong { color: #904d00; font-size: clamp(23px, 2.5vw, 30px); }
+.estimator-date-summary { margin: 7px 0 0; color: #768398; font-size: 9px; text-align: right; }
+.estimator-disclaimer { margin: 14px 0; padding: 10px; border-radius: 7px; background: #f3f6fb; color: #68768b; font-size: 9px; line-height: 1.5; }
+.estimator-continue { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 12px; border-radius: 8px; background: #904d00; color: #fff; font-size: 11px; font-weight: 700; text-align: center; text-decoration: none; }
+.estimator-continue:hover:not(.is-disabled) { background: #a85e00; }
+.estimator-continue.is-disabled { opacity: .55; }
+.estimator-continue .material-symbols-outlined { font-size: 17px; }
+.estimator-continue .estimator-arrow { margin-left: auto; }
+.price-estimator-explainer { margin-top: 22px; padding: 19px; border-radius: 12px; background: #eaf0ff; }
+.price-estimator-explainer h2 { margin: 7px 0 14px; color: #17243a; font-size: 19px; }
+.price-estimator-explainer > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.price-estimator-explainer article { padding: 14px; border-radius: 9px; background: #fff; }
+.price-estimator-explainer article > span { color: #a85e00; font-size: 10px; font-weight: 800; }
+.price-estimator-explainer h3 { margin: 7px 0 5px; color: #26344a; font-size: 12px; }
+.price-estimator-explainer article p { margin: 0; color: #68768b; font-size: 10px; line-height: 1.5; }
+
+@media (max-width: 850px) {
+  .price-estimator-layout { grid-template-columns: minmax(0, 1fr); }
+  .price-estimator-result { position: static; }
+}
+@media (max-width: 600px) {
+  .price-estimator-breadcrumb { gap: 5px; }
+  .price-estimator-header { align-items: flex-start; }
+  .price-estimator-header-icon { width: 40px; height: 40px; }
+  .price-estimator-header h1 { font-size: 27px; }
+  .price-estimator-header p { font-size: 11px; }
+  .price-estimator-input-panel, .price-estimator-result { padding: 15px; }
+  .estimator-equipment-card img { width: 72px; height: 62px; }
+  .estimator-total-row strong { font-size: 25px; }
+  .estimator-continue { min-height: 48px; }
+  .price-estimator-explainer { padding: 15px; }
+  .price-estimator-explainer > div { grid-template-columns: minmax(0, 1fr); }
+}

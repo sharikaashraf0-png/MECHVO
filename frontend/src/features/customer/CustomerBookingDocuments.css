@@ -1,0 +1,17 @@
+.customer-booking-documents{padding:16px;border:1px solid #e2e7ee;border-radius:12px;background:#fff}
+.customer-booking-documents>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.customer-booking-documents>header span{color:#94500a;font-size:9px;font-weight:800;letter-spacing:.08em}
+.customer-booking-documents>header h2{margin:4px 0 0;color:#26344a;font-size:16px}
+.customer-booking-documents>header>strong{display:grid;min-width:26px;height:26px;place-items:center;border-radius:50%;background:#fff0e1;color:#995000;font-size:10px}
+.customer-booking-documents ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.customer-booking-documents li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border:1px solid #e7ebf1;border-radius:8px}
+.customer-booking-documents li>div:first-child{display:grid;min-width:0;gap:4px}
+.customer-booking-documents li strong{overflow-wrap:anywhere;color:#344258;font-size:11px}
+.customer-booking-documents li span,.customer-booking-documents li small{color:#7c899a;font-size:9px}
+.customer-booking-document-actions{display:flex;flex:none;gap:6px}
+.customer-booking-document-actions button,.customer-booking-documents-state button{padding:7px 9px;border:1px solid #dfe5ed;border-radius:6px;background:#f7f9fc;color:#43536b;font:inherit;font-size:9px;font-weight:700;cursor:pointer}
+.customer-booking-document-actions button:disabled{opacity:.55;cursor:wait}
+.customer-booking-documents-state,.customer-booking-documents-error{margin:8px 0 0;color:#788597;font-size:10px}
+.customer-booking-documents-state.is-error,.customer-booking-documents-error{color:#a33b35}
+.customer-booking-documents-state.is-error{display:flex;align-items:center;justify-content:space-between;gap:8px}
+@media(max-width:520px){.customer-booking-documents{padding:13px}.customer-booking-documents li{align-items:flex-start;flex-direction:column}.customer-booking-document-actions{width:100%}.customer-booking-document-actions button{flex:1}}
